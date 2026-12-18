@@ -1,3 +1,7 @@
 # Learnings (newest last)
 - 2026-12-18: TikTok, last 10 videos: average watch time 7–10 s on 90–105 s videos, full-watch rate 0–3%. Viewers leave during the ~10 s wheel intro. Fix: teaser hook in the first 1–2 s + on-screen question, wheel intro ~5 s.
 - 2026-12-18: Best likes so far: Static Man vs Grim Reaper (36), El Silbon vs Krampus (36). Per-video TikTok view counts were still showing 0 (delay); total account views ~6,000.
+- 2026-12-18 (run 2): TikTok last 30 days: avg watch time 6.3–9.9 s on all 9 videos, full-watch 0–3.2%. Per-video view counts still read 0 (account total ~6,000), so no 2k+ sequel can be detected yet. Best avg watch: El Silbon vs Krampus 9.9 s, Shuck vs Collie 9.8 s; worst: Kappa vs Dad 6.3 s (Dad saviour/picnic). Videos with a famous folklore monster as saviour (Reaper, Krampus, Gashadokuro) got the most likes (20–36); family/common saviours got 9–12. Rule for now: prefer strong-named monsters on both wheels when the wheel allows.
+- 2026-12-18 (run 2): Time of day (small sample): ~11:30 posts avg 8.2 s, 16:30–17:10 posts avg 9.3 s and the top likes (36, 36), late night/early afternoon 7.5–7.7 s. Leaning after-school/evening, not proven yet.
+- 2026-12-18 (run 2): YouTube per-video stats came back empty through Windsor (trial covers 30 days; no rows yet).
+- Testing now: Headless Horseman vs El Silbon = first teaser hook + 5 s wheel intro. Compare its avg watch time against the ~8.5 s baseline next run.
