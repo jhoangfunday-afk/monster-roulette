@@ -4,6 +4,8 @@ Each scheduled run makes ONE new video, checks it, posts it where possible, and 
 The channel is **Monster Roulette** (TikTok @Monsteroulette). The videos are silent horror-comedy Shorts drawn in code (2D flat vector, 1080×1920 drawn, 720×1280 output, 30 fps).
 
 ## Steps
+0. **Learn from the numbers first.** With the Windsor.ai connector, read the last 30 days of per-video stats: TikTok (`tiktok_organic`: video_caption, video_create_datetime, video_views, video_average_time_watched, video_full_watched_rate, video_likes) and, if a `youtube` account is connected (get_connectors), the YouTube per-video views, average view duration/percentage and likes (check get_fields for exact names). Write what works and what doesn't (which matchups, hooks and moments keep people watching) as short dated bullets in `learnings.md`, and apply those lessons to this video. Read `learnings.md` every run.
+   **Sequels:** if any video has 2,000+ views on either platform and history.md shows no sequel for it yet, this run makes "Part 2" of that video instead of a new matchup (Part 3 if Part 2 also passes 2,000). A part that will be followed by another part ends on a twist; the final part ends calm. Mark it in history.md.
 1. Read `history.md` (last matchups). Spin: `cd engine && python3 wheel.py 1 <recent hunters> <recent saviours>` (avoid the last 5 of each). Same place as last video? Pick another from allotment/river/coast/bedroom/street.
 2. Copy the newest `engine/story*.py` (e.g. storyS.py = Mothman vs Sock Gremlin, bedroom) as `engine/storyT.py` (next letter) and write the new story: LINES, SHOTS, scene(), overlay(), SFX, HP, intro cards (REDS/BLUES, RT/BT, rarities).
 3. `python3 build.py storyT sheet` and LOOK at `q_storyT.jpg`. Fix every problem before rendering.
@@ -14,6 +16,7 @@ The channel is **Monster Roulette** (TikTok @Monsteroulette). The videos are sil
 8. Send the mp4 to the owner (SendUserFile) and send a copy card (message_compose, kind "other") with TikTok / YouTube Shorts / Instagram tabs. Use a push notification. Never say you heard the audio — you can't; tell them the measured loudness.
 
 ## Story rules (must follow every time)
+- **Hook / retention (most important):** viewers were leaving at ~8 s, during the wheel intro. Open with a 1–2 s teaser flash of the biggest fight moment plus a big on-screen question (e.g. "Can a SOCK beat Mothman?"), then a FAST dual-wheel intro (~5 s total, both wheels spinning quickly), then straight into the story. Keep the full 90–110 s length; make every few seconds change something (new shot, hit, sticker, reaction).
 - Wheel chances: 25% fair 1v1, 25% strong loss, 25% strong win, 25% unknown saviour (Mum/Dad/Grandad/Timmy the Cat). Don't repeat recent hunters/saviours.
 - Always include the kid who needs saving as a normal character (no "YOU" label). Captions say "the kid".
 - Standalone story: calm, relieving ending, NO twist. Always one surprise, but never a "PLOT TWIST" label.
