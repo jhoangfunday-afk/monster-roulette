@@ -5,3 +5,5 @@
 - 2026-12-18 (run 2): Time of day (small sample): ~11:30 posts avg 8.2 s, 16:30–17:10 posts avg 9.3 s and the top likes (36, 36), late night/early afternoon 7.5–7.7 s. Leaning after-school/evening, not proven yet.
 - 2026-12-18 (run 2): YouTube per-video stats came back empty through Windsor (trial covers 30 days; no rows yet).
 - Testing now: Headless Horseman vs El Silbon = first teaser hook + 5 s wheel intro. Compare its avg watch time against the ~8.5 s baseline next run.
+- 2026-12-18 (run 3, 19:10): TikTok data is ~3 h cached and doesn't include Horseman vs Silbon yet; per-video views still read 0, YouTube rows still empty. No new conclusions. Next run: compare Horseman (teaser test) and Gashadokuro vs Banshee (scarf open loop) avg watch time against the ~8.5 s baseline.
+- 2026-12-18 (run 3): build.py final can land at peak -1.5 dBFS; if so, re-mux audio with volume=-0.7dB (gives ~-16.5 LUFS, -2.6 dBFS).
