@@ -24,6 +24,7 @@ Getting viewers and keeping them watching is the most important thing. Every run
 - **Loop the ending:** the last frame should flow back into the first, so replays count.
 - **Comments bring reach:** end the post captions with a question viewers want to answer (e.g. "Who should the wheel pick next?"). Use 3–5 relevant hashtags.
 - **Series:** sequels of 2k+ videos (see step 0) and recurring fan-favourite characters build a following.
+- **Posting times:** runs start ~1 h before peak UK viewing so videos land at peak: weekdays ~12:00 (lunch), ~17:00 (after school/work), ~20:00 (evening); weekends ~10:00, ~15:00, ~20:00. Write the exact post time and day next to each video in history.md. In step 0, compare views/watch time by time of day and weekday; when the data clearly shows better slots, write it in learnings.md and tell the owner in one line which times to switch to (don't change the schedule yourself).
 - Keep these rules up to date in this file whenever the data proves something new.
 
 ## Story rules (must follow every time)
