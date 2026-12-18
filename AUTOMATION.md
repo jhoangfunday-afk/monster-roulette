@@ -15,6 +15,17 @@ The channel is **Monster Roulette** (TikTok @Monsteroulette). The videos are sil
 7. YouTube: upload with the Windsor.ai connector `youtube_upload_video` using the raw GitHub link of the mp4 (https://raw.githubusercontent.com/<owner>/monster-roulette/main/videos/<file>.mp4, URL-encode spaces), privacy public, made_for_kids false. TikTok cannot be auto-posted (it only accepts verified domains).
 8. Send the mp4 to the owner (SendUserFile) and send a copy card (message_compose, kind "other") with TikTok / YouTube Shorts / Instagram tabs. Use a push notification. Never say you heard the audio — you can't; tell them the measured loudness.
 
+## Audience and retention: the main goal
+Getting viewers and keeping them watching is the most important thing. Every run must actively learn and improve on it:
+- **Test one thing per video.** Pick ONE retention experiment (e.g. a different hook question, teaser shot, faster intro, a mid-video "wait for it" cliffhanger, a looping ending) and write it in history.md next to the video. In step 0, compare each video's average watch time, full-watch rate, views and likes against its experiment, and record in learnings.md what worked. Keep winners as rules and drop losers.
+- **First 1 second:** movement, a monster's face or a hit, plus a big question in the caption. No slow fades, no logos, no empty frames.
+- **Every 2–3 seconds** something changes: a new shot, zoom, hit, sticker or reaction. No still moments.
+- **Open loops:** tease the surprise early ("wait for what the sock does…") and pay it off near the end, so people stay.
+- **Loop the ending:** the last frame should flow back into the first, so replays count.
+- **Comments bring reach:** end the post captions with a question viewers want to answer (e.g. "Who should the wheel pick next?"). Use 3–5 relevant hashtags.
+- **Series:** sequels of 2k+ videos (see step 0) and recurring fan-favourite characters build a following.
+- Keep these rules up to date in this file whenever the data proves something new.
+
 ## Story rules (must follow every time)
 - **Hook / retention (most important):** viewers were leaving at ~8 s, during the wheel intro. Open with a 1–2 s teaser flash of the biggest fight moment plus a big on-screen question (e.g. "Can a SOCK beat Mothman?"), then a FAST dual-wheel intro (~5 s total, both wheels spinning quickly), then straight into the story. Keep the full 90–110 s length; make every few seconds change something (new shot, hit, sticker, reaction).
 - Wheel chances: 25% fair 1v1, 25% strong loss, 25% strong win, 25% unknown saviour (Mum/Dad/Grandad/Timmy the Cat). Don't repeat recent hunters/saviours.
