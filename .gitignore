@@ -1,0 +1,7 @@
+__pycache__/
+engine/c_*.mp4
+engine/*.wav
+engine/*.jpg
+engine/*.png
+engine/v_tmp.mp4
+engine/l*.txt

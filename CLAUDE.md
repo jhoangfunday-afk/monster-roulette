@@ -1,0 +1,33 @@
+# Monster Roulette — automatic video run
+
+Each scheduled run makes ONE new video, checks it, posts it where possible, and sends it to the owner.
+The channel is **Monster Roulette** (TikTok @Monsteroulette). The videos are silent horror-comedy Shorts drawn in code (2D flat vector, 1080×1920 drawn, 720×1280 output, 30 fps).
+
+## Steps
+1. Read `history.md` (last matchups). Spin: `cd engine && python3 wheel.py 1 <recent hunters> <recent saviours>` (avoid the last 5 of each). Same place as last video? Pick another from allotment/river/coast/bedroom/street.
+2. Copy the newest `engine/story*.py` (e.g. storyS.py = Mothman vs Sock Gremlin, bedroom) as `engine/storyT.py` (next letter) and write the new story: LINES, SHOTS, scene(), overlay(), SFX, HP, intro cards (REDS/BLUES, RT/BT, rarities).
+3. `python3 build.py storyT sheet` and LOOK at `q_storyT.jpg`. Fix every problem before rendering.
+4. Render in calls of ≤700 frames: `python3 build.py storyT render 0 700`, `700 1400`, … up to the frame count. Also `python3 build.py storyT audio`.
+5. `python3 build.py storyT final "Hunter vs Saviour"` → `videos/Hunter vs Saviour.mp4`. LOOK at `check_storyT.jpg`. Loudness must be about -16 LUFS, peak ≤ -2 dBFS. Re-render any bad chunk.
+6. Commit and push `engine/storyT.py`, `history.md` (append the matchup) and the mp4 in `videos/`.
+7. YouTube: upload with the Windsor.ai connector `youtube_upload_video` using the raw GitHub link of the mp4 (https://raw.githubusercontent.com/<owner>/monster-roulette/main/videos/<file>.mp4, URL-encode spaces), privacy public, made_for_kids false. TikTok cannot be auto-posted (it only accepts verified domains).
+8. Send the mp4 to the owner (SendUserFile) and send a copy card (message_compose, kind "other") with TikTok / YouTube Shorts / Instagram tabs. Use a push notification. Never say you heard the audio — you can't; tell them the measured loudness.
+
+## Story rules (must follow every time)
+- Wheel chances: 25% fair 1v1, 25% strong loss, 25% strong win, 25% unknown saviour (Mum/Dad/Grandad/Timmy the Cat). Don't repeat recent hunters/saviours.
+- Always include the kid who needs saving as a normal character (no "YOU" label). Captions say "the kid".
+- Standalone story: calm, relieving ending, NO twist. Always one surprise, but never a "PLOT TWIST" label.
+- Original/folklore characters only. No trademarked characters, no real people/streamers.
+- No swearing. Captions simple, descriptive, easy to follow; they show the exact story text. Never duplicate a word on screen (comic stickers only for sounds the caption doesn't say).
+- Safe areas: nothing important in the top 260 px, below y≈1480, or right of x≈930 (low). Dual-wheel intro uses dualwheel.py constants BCY/RCY/BLAB/RLAB — don't move it up.
+- Characters face each other and turn; use rigs (rig.py) on limbed characters.
+- Fights are long and impactful: charge-ups, hit-stop, slow-mo, shockwaves, cracks, debris, knockback trails, combos, health bars, move pills.
+- Reference style: dual-wheel intro, close-up reveals, reaction shots, inserts, stickers, Anton captions, detailed backgrounds, time-card hook.
+- Special events when the wheel allows: Calamity (1v5, broken wheel, alarm, SYSTEM FAILURE, "! CALAMITY EVENT !"), Unranked saviour (confusing ??? reveal). Rarity effects scale common → godly.
+- Zoomed shots: keep fy ≥ 0.62 so characters never touch the bottom 40 rows (safe_shift stretches them).
+
+## Post captions
+- No rarities in post captions. YouTube Shorts title ≤ 98 characters, no hashtags in the title (tags go in the description).
+
+## Tech notes
+2 CPU cores, 8 GB RAM. Foreground commands stop after ~10 min, so render in chunks. Background jobs die when the reply ends. `pip install --break-system-packages pillow numpy scipy` if missing; ffmpeg needed. Fonts are in `fonts/`.
