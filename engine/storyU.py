@@ -43,7 +43,7 @@ def intro_events():
     return ev
 INTRO_CAPS=[(TZ+0.1,3.7,"The red wheel picks the nightmare..."),(3.8,5.2,"The blue wheel picks the saviour..."),(5.3,IL,"Will the kid survive?")]
 INTRO_MOODS=[(0.0,'fight'),(TZ,'tense'),(3.7,'ominous'),(5.0,'fight')]
-LINES=[('calm',"It's 11:47 at night."),('calm',"A kid walks home along the river in a big red scarf."),('whimsical',"Remember that scarf. It's going to matter."),
+LINES=[('calm',"It's 11:47 at night."),('calm',"A kid walks home along the river in a big red scarf."),('tense',"Keep watching. This walk home won't end how anyone thinks."),
 ('ominous',"Then the kid hears it. Clack. Clack. Clack."),('tense',"Teeth. Huge teeth, chattering in the dark."),('ominous',"A giant skeleton climbs out of the river."),
 ('ominous',"The Gashadokuro."),('tense',"Legend says it hunts anyone out alone at night."),('tense',"It reaches for the kid..."),
 ('ominous',"Then a scream splits the night."),('fight',"The Banshee. Here to save the kid."),('whimsical',"She's tiny next to it. Like, really tiny."),
@@ -175,7 +175,7 @@ def scene(li,lt0,ld,t):
     if li==1:
         p=clamp(lt/ld); kx=lerp(120,KX,p); ke='calm'; kdy=-abs(math.sin(t*7))*10; z0,z1,fx,fy=1.15,1.05,0.5,0.62
     elif li==2:
-        ke='calm'; halo(im,KX+10,KB-KS*290,120,(255,90,90),90); z0,z1,fx,fy=1.25,1.45,0.72,0.66
+        ke='calm'; z0,z1,fx,fy=1.0,1.12,0.6,0.66
     elif li==3:
         ke='calm' if lt<1.0 else 'scared'; ripples(im,GX,t,200)
         for q in range(6): e=((lt*0.9+q/6)%1); d.ellipse([GX-120+q*45-10,WATER-30-e*60-10,GX-120+q*45+10,WATER-30-e*60+10],fill=(200,230,255,int(200*(1-e))))
@@ -269,7 +269,6 @@ def scene(li,lt0,ld,t):
     if li>=1:
         kid(im,t,kx,kb,ks,ke,kscarf,dy=kdy,shake=kshake)
         if li==23 and not kscarf: scarf_held(im,kx+50,kb-ks*330,t,0.8)
-    if li==2: arrow(im,KX-30,KB-KS*290,lt)
     if li in (12,14,15,16,17): z0=z1=punch(lt0,hs,0.13)
     frm=cam(im,lt,ld,z0,z1,fx,fy)
     fxy=face_xy()

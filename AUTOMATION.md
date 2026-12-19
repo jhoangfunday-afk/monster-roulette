@@ -20,7 +20,7 @@ Getting viewers and keeping them watching is the most important thing. Every run
 - **Test one thing per video.** Pick ONE retention experiment (e.g. a different hook question, teaser shot, faster intro, a mid-video "wait for it" cliffhanger, a looping ending) and write it in history.md next to the video. In step 0, compare each video's average watch time, full-watch rate, views and likes against its experiment, and record in learnings.md what worked. Keep winners as rules and drop losers.
 - **First 1 second:** movement, a monster's face or a hit, plus a big question in the caption. No slow fades, no logos, no empty frames.
 - **Every 2–3 seconds** something changes: a new shot, zoom, hit, sticker or reaction. No still moments.
-- **Open loops:** tease the surprise early ("wait for what the sock does…") and pay it off near the end, so people stay.
+- **Open loops:** tease that a surprise is coming ("Keep watching. This won't end how anyone thinks.") and pay it off near the end. NEVER point at, name, highlight or arrow the object or person that solves it (owner feedback: "Remember that scarf" gave the ending away). Same for post captions: no hints about the solution.
 - **Loop the ending:** the last frame should flow back into the first, so replays count.
 - **Comments bring reach:** end the post captions with a question viewers want to answer (e.g. "Who should the wheel pick next?"). Use 3–5 relevant hashtags.
 - **Series:** sequels of 2k+ videos (see step 0) and recurring fan-favourite characters build a following.
