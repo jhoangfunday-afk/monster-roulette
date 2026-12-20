@@ -124,6 +124,11 @@ def render(key,P,t=0):
                 for j in range(-1,2):
                     px=hc[0]+dx*i*30*rs+nx*j*30*rs; py=hc[1]+dy*i*30*rs+ny*j*30*rs; s.ell([px-6*rs,py-6*rs,px+6*rs,py+6*rs],(0,0,0),None)
             s.ell([hand[0]-12*rs,hand[1]-12*rs,hand[0]+12*rs,hand[1]+12*rs],(250,250,250),None)
+        elif it=='phone': P['_phone']=hand
+        elif it=='basket':
+            s.rr([hand[0]-90,hand[1]-20,hand[0]+90,hand[1]+110],18,(230,210,160))
+            for k in range(4): s.line([(hand[0]-80,hand[1]+10+k*26),(hand[0]+80,hand[1]+10+k*26)],(180,150,100),5)
+            s.ell([hand[0]-60,hand[1]-50,hand[0]-10,hand[1]],(255,140,160)); s.ell([hand[0]+10,hand[1]-46,hand[0]+66,hand[1]+2],(120,190,255))
         elif it=='bone':
             s.line([(hand[0]-40,hand[1]-10),(hand[0]+40,hand[1]+10)],(236,232,216),14)
             for e in (-1,1): s.ell([hand[0]+e*40-14,hand[1]+e*10-14,hand[0]+e*40+14,hand[1]+e*10+14],(236,232,216))
@@ -132,6 +137,8 @@ def render(key,P,t=0):
     hk,hf,box=c['head']; h=head(hk,hf,box); hr=h.rotate(P.get('head',0),expand=True,resample=Image.BICUBIC)
     nx,ny=c['neck']; hx=int(cx+L*1.2-nx-(hr.width-h.width)/2); hy=int(Y(c['neck_y'])-ny-(hr.height-h.height)/2)
     out.alpha_composite(hr,(max(0,hx),max(0,hy)))
+    if P.get('_phone'):
+        px,py=P.pop('_phone'); dd=ImageDraw.Draw(out); dd.rounded_rectangle([px-22,py-70,px+22,py+14],9,fill=(40,44,60),outline=(20,16,30),width=4); dd.rounded_rectangle([px-14,py-60,px+14,py+4],5,fill=(120,200,255))
     out.info['foot']=(int(cx),int(c['H']+60+PY))
     return out
 # ---------- motions
