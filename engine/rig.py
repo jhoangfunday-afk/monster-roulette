@@ -111,6 +111,19 @@ def render(key,P,t=0):
         elif it=='list':
             s.rr([hand[0]-10,hand[1]-90,hand[0]+130,hand[1]+150],6,(244,236,214)); 
             for k in range(7): s.line([(hand[0]+10,hand[1]-60+k*28),(hand[0]+110,hand[1]-60+k*28)],(120,110,100),4)
+        elif it=='racket':
+            rs=P.get('rs',1.0); col=P.get('rcol',(20,27,77)); a0=(hand[0]-dx*25*rs,hand[1]-dy*25*rs); a1=(hand[0]+dx*70*rs,hand[1]+dy*70*rs)
+            s.line([a0,a1],INK,int(26*rs)); s.line([a0,a1],(120,80,50),int(18*rs))
+            hc=(hand[0]+dx*175*rs,hand[1]+dy*175*rs); nx,ny=-dy,dx; pts=[]
+            for k in range(40):
+                th=k/40*2*math.pi; u=math.cos(th); v=math.sin(th); wv=62*rs*(1-0.18*max(0,-u))
+                pts.append((hc[0]+dx*u*112*rs+nx*v*wv,hc[1]+dy*u*112*rs+ny*v*wv))
+            s.poly_o([a1,(hc[0]-dx*90*rs+nx*30*rs,hc[1]-dy*90*rs+ny*30*rs),(hc[0]-dx*90*rs-nx*30*rs,hc[1]-dy*90*rs-ny*30*rs)],col)
+            s.poly_o(pts,col)
+            for i in range(-2,3):
+                for j in range(-1,2):
+                    px=hc[0]+dx*i*30*rs+nx*j*30*rs; py=hc[1]+dy*i*30*rs+ny*j*30*rs; s.ell([px-6*rs,py-6*rs,px+6*rs,py+6*rs],(0,0,0),None)
+            s.ell([hand[0]-12*rs,hand[1]-12*rs,hand[0]+12*rs,hand[1]+12*rs],(250,250,250),None)
         elif it=='bone':
             s.line([(hand[0]-40,hand[1]-10),(hand[0]+40,hand[1]+10)],(236,232,216),14)
             for e in (-1,1): s.ell([hand[0]+e*40-14,hand[1]+e*10-14,hand[0]+e*40+14,hand[1]+e*10+14],(236,232,216))
