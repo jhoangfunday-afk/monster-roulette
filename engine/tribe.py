@@ -55,7 +55,7 @@ def squat(t,depth=1.0,arms=True):
     if arms: P.update(lsh=-90*k-10,rsh=90*k+10,lel=0,rel=0)
     return P,k
 def band_on(im,x,s,k,col,gy=GY,key='dad'):
-    c=RG.CH[key]; S=s*1.3; kx=(c['hip_dx']+c['th']*math.sin(math.radians(38*k)))*S
+    c=RG.CH[KEYMAP.get(key,key)]; S=s*1.3; kx=(c['hip_dx']+c['th']*math.sin(math.radians(38*k)))*S
     y=gy-(c['sn']*math.cos(math.radians(32*k))*0.95)*S-c['lw']*0.4*S
     d=ImageDraw.Draw(im,'RGBA'); hgt=max(10,int(c['lw']*0.9*S))
     d.rounded_rectangle([x-kx-c['lw']*0.7*S,y-hgt/2,x+kx+c['lw']*0.7*S,y+hgt/2],int(hgt/2),fill=col+(255,),outline=(20,20,24,255),width=4)
@@ -91,7 +91,7 @@ def scene(li,lt,ld,t):
     if li==4: im=hero_bands(lt,detail=True); adpill(im); return cam(im,lt,ld,1.0,1.15,0.5,0.52),'mid'
     im=room()
     if li==0:
-        person(im,'dad',300,dict(RG.idle(t),lean=-8,head=-8,lsh=-20,rsh=20,lel=-40,rel=40),0.7,t,gy=1330)
+        person(im,'dad',300,dict(RG.idle(t),lean=-8,head=-8,lsh=-20,rsh=20,lel=-40,rel=40),0.7,t)
         person(im,'kid',800,dict(RG.idle(t),head=10),0.7,t); z0,z1,fx=1.12,1.0,0.4
         stick=("*CRUNCH*",560,1180,lt-0.5)
     elif li==1:

@@ -4,7 +4,8 @@ from fx6 import *
 from eng7 import S7
 from shots import shade, sticker, reaction
 from dualwheel import A
-import rig as RG, os
+import rig as RG, os, family
+KEYMAP={'dad':'dad2','mum':'mum2'}
 FONT=A
 LORA=os.path.join(os.path.dirname(__file__),'..','fonts','Lora-Italic-Variable.ttf')
 def SCRIPT(n): return ImageFont.truetype(LORA,n)
@@ -18,7 +19,6 @@ def _friendly_mum():
         d.arc([cx-26,112,cx+26,140],200,340,fill=(60,40,30,255),width=6)
     d.arc([88,190,152,240],20,160,fill=(110,30,40,255),width=7)
     d.ellipse([52,200,76,216],fill=(240,170,170,255)); d.ellipse([160,200,184,216],fill=(240,170,170,255))
-_friendly_mum()
 MID=(20,27,77); CLAY=(196,104,70); GREY=(120,124,134)
 GY=1440
 def court():
@@ -92,9 +92,11 @@ def ball(im,x,y,r=20,trail=None):
         for k,(tx,ty) in enumerate(trail): rr=r*(0.4+0.6*k/len(trail)); d.ellipse([tx-rr,ty-rr,tx+rr,ty+rr],fill=(220,240,80,int(40+120*k/len(trail))))
     d.ellipse([x-r,y-r,x+r,y+r],fill=(220,240,60,255),outline=(90,110,20,255),width=3); d.arc([x-r*1.5,y-r*0.7,x+r*0.2,y+r*0.9],-50,50,fill=(255,255,255,255),width=3)
 def person(im,key,x,P,s,t,flip=False,gy=GY,rot=0):
-    sp=RG.render(key,P,t); sp=shade(sp)
+    key=KEYMAP.get(key,key)
+    if key in ('dad2','mum2'): s=s*1.0
+    sp=RG.render(key,P,t); foot=sp.info.get('foot',(sp.width//2,sp.height)); sp=shade(sp)
     if flip: sp=sp.transpose(Image.FLIP_LEFT_RIGHT)
-    fx,fy=sp.info.get('foot',(sp.width//2,sp.height)) if not flip else (sp.width-sp.info.get('foot',(sp.width//2,0))[0],sp.info.get('foot',(0,sp.height))[1])
+    bb=sp.getbbox() or (0,0,sp.width,sp.height); fx=foot[0] if not flip else sp.width-foot[0]; fy=bb[3]
     s=s*1.3
     sp2=sp.resize((int(sp.width*s),int(sp.height*s)))
     if rot: sp2=sp2.rotate(rot,resample=Image.BICUBIC,expand=False)
@@ -179,7 +181,7 @@ def make(key):
                 P2=P_hold(t,GREY,rsh=-120,rel=0); person(im,'dad',780,P2,0.68,t,rot=80,gy=GY+60); confetti(im,lt)
             elif li==8:
                 person(im,'dad',650,P_hold(t,MID,rsh=60,rel=-90,head=-8),0.75,t); person(im,'kid',300,dict(RG.idle(t),lsh=60,rsh=-60,lel=-90,rel=90,head=10),0.72,t)
-                stick=("*ADMIRES*",650,800,lt-0.4)
+                stick=("*ADMIRES*",900,1180,lt-0.4)
         else:
             if li==0:
                 person(im,'mum',540,P_hold(t,CLAY,rsh=150,rel=-20),0.66,t); person(im,'dad',850,dict(RG.idle(t),head=-10,lean=-3),0.6,t); person(im,'kid',220,dict(RG.idle(t),head=10),0.66,t); z0,z1=1.12,1.0
