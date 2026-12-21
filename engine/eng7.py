@@ -42,7 +42,7 @@ class S7:
             if s.overlay: s.overlay(li,lt,ld,t,frm,full)
             if t<s.END-1.4:
                 ch=chunk_words(s.lines[li][1],4); k=min(len(ch)-1,int(lt/(ld/len(ch)))); st=k*ld/len(ch)
-                y=1480 if full=='low' else 540 if full=='mid' else 430 if full else 1300
+                y=540 if full=='mid' else 1420  # one fixed subtitle spot for every shot (owner request)
                 anton_caption(frm,ch[k],lt-st,s.Y,s.R,s.B,y=y,size=88)
             if li==0 and lt<0.15: frm=flash(frm,1-lt/0.15)
             elif lt<0.1 and li>0 and s.shots[li]!=s.shots[li-1]: frm=whip(frm,1-lt/0.1)

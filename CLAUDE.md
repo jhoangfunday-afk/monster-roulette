@@ -28,6 +28,7 @@ Getting viewers and keeping them watching is the most important thing. Every run
 - Keep these rules up to date in this file whenever the data proves something new.
 
 ## Story rules (must follow every time)
+- **Subtitles always in ONE place** (owner request): every caption, intro and story, wide shots, close-ups and inserts, sits at the same spot, y=1420 (eng7 does this). Never move captions to the top or bottom for a shot; keep important art clear of that line instead.
 - **Hook / retention (most important):** viewers were leaving at ~8 s, during the wheel intro. Open with a 1–2 s teaser flash of the biggest fight moment plus a big on-screen question (e.g. "Can a SOCK beat Mothman?"), then a FAST dual-wheel intro (~5 s total, both wheels spinning quickly), then straight into the story. Keep the full 90–110 s length; make every few seconds change something (new shot, hit, sticker, reaction).
 - Wheel chances: 25% fair 1v1, 25% strong loss, 25% strong win, 25% unknown saviour (Mum/Dad/Grandad/Timmy the Cat). Don't repeat recent hunters/saviours.
 - Always include the kid who needs saving as a normal character (no "YOU" label). Captions say "the kid".
