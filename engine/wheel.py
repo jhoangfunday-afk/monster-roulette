@@ -8,8 +8,10 @@ HUNTERS=['static','kappa','chupa','shuck','hut','krampus','silbon','reaper','soc
 FAMILY={'mum':'Mum','dad':'Dad','grandad':'Grandad','cat':'Timmy the Cat'}
 PLACES=['allotment','river','coast','bedroom']
 def spin(rng=random.SystemRandom(),avoid=(),avoid_s=()):
-    cat=rng.choice(['FAIR 1V1','STRONG LOSS','STRONG WIN','UNKNOWN SAVIOUR'])
+    CATS=['FAIR 1V1','STRONG LOSS','STRONG WIN','UNKNOWN SAVIOUR']; cat=rng.choice(CATS); tries=0
     while True:
+        tries+=1
+        if tries>300: cat=rng.choice(CATS); tries=0  # no pairing possible in this category with these avoids
         h=rng.choice([x for x in HUNTERS if x not in avoid]); th=TIER[MON[h][1]]
         if cat=='UNKNOWN SAVIOUR': s=rng.choice([k for k in FAMILY if k not in avoid_s] or list(FAMILY)); out=rng.choice(['win','loss','fair']); break
         pool=[k for k in MON if k!=h and ((cat=='FAIR 1V1' and abs(TIER[MON[k][1]]-th)<=1) or (cat=='STRONG WIN' and TIER[MON[k][1]]>=th+2) or (cat=='STRONG LOSS' and TIER[MON[k][1]]<=th-2))]
