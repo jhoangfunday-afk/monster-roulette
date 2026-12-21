@@ -31,7 +31,7 @@ def closeup(bg,face,name,u,col=(255,60,60),tilt=-6):
         t=Image.new('RGBA',(W,300),(0,0,0,0)); d=ImageDraw.Draw(t); sz=int(150*(1.15-0.15*sm(clamp(u/0.25))))
         d.text((W/2,150),name,font=A(sz),fill=(255,70,70),anchor='mm',stroke_width=4,stroke_fill=(255,220,220))
         gl=t.filter(ImageFilter.GaussianBlur(18)); t2=t.rotate(tilt,resample=Image.BICUBIC); gl=gl.rotate(tilt,resample=Image.BICUBIC)
-        frm.alpha_composite(gl,(0,1200)); frm.alpha_composite(gl,(0,1200)); frm.alpha_composite(t2,(0,1200))
+        frm.alpha_composite(gl,(0,1000)); frm.alpha_composite(gl,(0,1000)); frm.alpha_composite(t2,(0,1000))
     vg=Image.new('L',(W,H),0); ImageDraw.Draw(vg).ellipse([-200,100,W+200,H-100],fill=255); vg=vg.filter(ImageFilter.GaussianBlur(160))
     dark=Image.new('RGBA',(W,H),(0,0,0,255)); dark.putalpha(vg.point(lambda v:int((255-v)*0.85))); frm.alpha_composite(dark)
     return frm.convert('RGB')
