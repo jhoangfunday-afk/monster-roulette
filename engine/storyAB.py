@@ -12,7 +12,7 @@ I6.ART.update({'wolf':M7.werewolf,'horse':M7.horseman,'ban':M7.banshee,'gasha':M
 # Chupacabra (EPIC) vs Grim Reaper (GODLY) on the snowy allotment at night. STRONG WIN: the Reaper wins easily.
 # Surprise: the one name in the Reaper's book tonight is TOOTH. He taps out the Chupacabra's rotten tooth - it was never
 # evil, it had toothache for a hundred years. They all brush their teeth. Standalone: calm ending, no twist.
-# Experiment: MYSTERY GUESS - at ~22 s "Whose name is it? Comment your guess now.", paid off at ~85 s.
+# Experiment: MYSTERY GUESS - at ~30 s "Whose name is it? Comment your guess now.", paid off at ~85 s.
 REDS=[('wolf','WEREWOLF'),('silbon','EL SILBON'),('horse','HEADLESS HORSEMAN'),('krampus','KRAMPUS'),('moth','MOTHMAN'),('wen','WENDIGO'),('chupa','CHUPACABRA'),('hut',"BABA YAGA'S HUT"),('kappa','KAPPA'),('gasha','GASHADOKURO')]
 BLUES=[('mum','MUM'),('roomba','ROOMBA'),('kappa','KAPPA'),('keys','THE KEYS'),('static','STATIC MAN'),('reaper','GRIM REAPER'),('ban','BANSHEE'),('krampus','KRAMPUS'),('shuck','BLACK SHUCK'),('dad','DAD')]
 RT,BT=6,5
