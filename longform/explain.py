@@ -1,4 +1,4 @@
-"""Monster Explains long-form engine: voice (Kokoro), camera, backgrounds, pop-ups, dives, subtitles, sound.
+"""Mo Knows Weird long-form engine: voice (Kokoro), camera, backgrounds, pop-ups, dives, subtitles, sound.
 python3 deep.py voice | sheet [from to] | render P OF | audio | final   (deep.py = the episode file)"""
 import sys,os,json,math,random,subprocess,wave,cv2,numpy as np,cairocffi as C
 from vec import *

@@ -1,6 +1,6 @@
 # Monster Roulette — automatic video run
 
-> **UPDATE 22 Dec 2026 (owner): daily Shorts are STOPPED and the old Shorts are private on YouTube. The channel now makes long-form explainers as "Monster Explains": follow `LONGFORM.md`. The Shorts guide below is kept for reference only; don't make or post a Short unless the owner asks.**
+> **UPDATE 22 Dec 2026 (owner): daily Shorts are STOPPED and the old Shorts are private on YouTube. The channel now makes long-form explainers as "Mo Knows Weird": follow `LONGFORM.md`. The Shorts guide below is kept for reference only; don't make or post a Short unless the owner asks.**
 
 Each scheduled run makes ONE new video, checks it, posts it where possible, and sends it to the owner.
 The channel is **Monster Roulette** (TikTok @Monsteroulette). The videos are silent horror-comedy Shorts drawn in code (2D flat vector, 1080×1920 drawn, 720×1280 output, 30 fps).

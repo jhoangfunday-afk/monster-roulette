@@ -23,7 +23,7 @@ def banner():
     put(goblin,560,270,.8,jaw=.9); put(gulper,2080,250,.72,-1,k=1); put(barreleye,560,1190,.85); put(snailfish,2030,1200,.85,-1); put(jelly,1280,220,1.3); put(sub,1240,1215,.85,mood='wow')
     put(vampire,215,700,.92); put(angler,2315,740,.9,-1,mouth=.8)
     put(mo,755,752,.86,mood='happy',look=(.35,0),talk=.6,feet=False)
-    txt(c,'MONSTER',1450,628,186,h('ffd23e'),'a','m',17); txt(c,'EXPLAINS',1450,782,136,(1,1,1),'a','m',14); 
+    txt(c,'MO KNOWS',1450,628,176,h('ffd23e'),'a','m',17); txt(c,'WEIRD',1450,782,150,(1,1,1),'a','m',14); 
     txt(c,"The world's weirdest things, made simple",1450,890,38,h('d9ff5e'),'p','m',6)
     cv2.imwrite('/home/claude/deep/banner.png',A[...,:3]); g=A[...,:3].copy(); cv2.rectangle(g,(507,508),(2053,931),(0,255,255),4); cv2.rectangle(g,(0,508),(2560,931),(0,255,0),3); cv2.imwrite('/tmp/bn.png',cv2.resize(g,(1280,720),interpolation=cv2.INTER_AREA))
 if __name__=='__main__':

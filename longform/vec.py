@@ -1,4 +1,4 @@
-"""Vector drawing helpers (cairo) + Mo, the Monster Explains mascot. Everything is drawn live, so it can move, bend and zoom."""
+"""Vector drawing helpers (cairo) + Mo, the Mo Knows Weird mascot. Everything is drawn live, so it can move, bend and zoom."""
 import math, random, numpy as np, cairocffi as C
 OL=(.07,.05,.11)
 def h(s): s=s.lstrip('#'); return tuple(int(s[i:i+2],16)/255 for i in (0,2,4))

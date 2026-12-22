@@ -1,5 +1,5 @@
-# Monster Explains — long-form run (replaces the daily Shorts since 22 Dec 2026)
-The channel is being renamed from Monster Roulette to **Monster Explains**. Each run makes ONE new "Every ___ Explained" video (6–9 min, 1920×1080, 30 fps), hosted by Mo, the purple monster in `longform/vec.py`. Goal: people click, and people stay.
+# Mo Knows Weird — long-form run (replaces the daily Shorts since 22 Dec 2026)
+The channel is being renamed from Monster Roulette to **Mo Knows Weird**. Each run makes ONE new "Every ___ Explained" video (6–9 min, 1920×1080, 30 fps), hosted by Mo, the purple monster in `longform/vec.py`. Goal: people click, and people stay.
 
 ## Setup (fresh machine)
 `pip install --break-system-packages cairocffi kokoro-onnx soundfile faster-whisper opencv-python-headless numpy scipy pillow`; copy `fonts/*.ttf` to `~/.fonts` and run `fc-cache -f` (needs Anton, Poppins Bold, Comic Relief). Voice model into `/home/claude/kok/`: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ . The owner does NOT want ElevenLabs. Voice: `am_fenrir`, speed 1.09.
