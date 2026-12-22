@@ -1,0 +1,28 @@
+# Monster Explains — long-form run (replaces the daily Shorts since 22 Dec 2026)
+The channel is being renamed from Monster Roulette to **Monster Explains**. Each run makes ONE new "Every ___ Explained" video (6–9 min, 1920×1080, 30 fps), hosted by Mo, the purple monster in `longform/vec.py`. Goal: people click, and people stay.
+
+## Setup (fresh machine)
+`pip install --break-system-packages cairocffi kokoro-onnx soundfile faster-whisper opencv-python-headless numpy scipy pillow`; copy `fonts/*.ttf` to `~/.fonts` and run `fc-cache -f` (needs Anton, Poppins Bold, Comic Relief). Voice model into `/home/claude/kok/`: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ . The owner does NOT want ElevenLabs. Voice: `am_fenrir`, speed 1.09.
+
+## Steps
+1. **Learn.** Windsor.ai youtube (account 224188): views, average_view_duration, average_view_percentage, traffic_source, audience_watch_ratio by elapsed_video_time_ratio for each long video. Add dated bullets to `learnings.md` (section "Long-form") and apply them. Say which data is missing instead of guessing.
+2. **Topic.** Pick the next one from the list below (or a better one if the data says so); not one in `history.md`. Real, checkable subjects with a creepy/strange edge that suit drawn characters.
+3. **Research** every fact with web search; use good sources (museums, NOAA, NASA, universities, journals). Drop anything you can't confirm. Hedge what is uncertain ("probably", "in some species"). Keep the source links for the description.
+4. **Script** in a new `longform/<topic>.py`, copying the shape of `deep.py`: SCRIPT = (line, shot function, music mood, options). ~95 short lines, ~1,150 words, plain spoken English, dry humour, family-friendly, no swearing.
+5. **Draw** every subject as a jointed puppet like `sea.py` (they must move: blink, bite, inflate). One shot per line. Look at the sheets.
+6. `python3 <topic>.py voice` (also prints any mispronounced words: fix by respelling for the voice only), `sheet 0 94 .42`, `sheet 0 94 .97`: LOOK and fix. Then `audio`, `render 0 4` … `render 3 4` (two at a time, each under 10 min), `final 4`. Loudness about -14.5 LUFS. File must be under 95 MB (GitHub/Windsor limit). You can't hear it: never say you did.
+7. **Thumbnail** 1280×720 under 2 MB (see `thumb.py`): ONE big subject with a face, one small scared Mo, 2–3 huge words. It must read at 168 px wide.
+8. Commit and push the script, video, thumbnail, history.md, learnings.md. Upload with Windsor `youtube_upload_video` (raw GitHub URL, public, made_for_kids false, category 27, one upload a day limit), then `youtube_update_video_thumbnail`. Title: "Every ___ Explained in N Minutes" or a sharper version, ≤ 70 characters. Description: 2-line hook, chapters, sources, a question, 3–5 hashtags.
+9. Send the owner the video, thumbnail and a copy card (YouTube tab). Keep the message short: they read on a phone. If posting failed, the first line says "Problem posting:" and what to do. Remind them to add the end screen (last 6 s has a "WATCH NEXT" box) in YouTube Studio.
+
+## Retention rules
+- **0–15 s:** three jaw-dropping facts, one per 2–3 s, no greeting, no logo. Then the promise, then the mystery (last item hidden behind "?").
+- **Structure is a journey** that gets more extreme (depth, size, danger, time) with a visible progress bar and the final stop kept secret until the end.
+- A new shot every 3–6 s; every number, name or twist gets a pop-up on the spoken word.
+- Each item: normal look → strange fact → how it works → joke or twist. 30–45 s each, no filler.
+- Subtitles always in ONE place (y=1000). Mo reacts every ~60 s.
+- Don't give the ending away in the title, thumbnail or intro. End by pointing at one specific next video.
+
+## Topics
+Every Deadly Plant · Every Parasite That Controls Minds · Every Planet That Would Kill You · Every Prehistoric Monster · Every Cryptid People Still Look For · Every Animal With a Superpower · Every Phobia · Every Way the Universe Could End · Every Strange Sleep Disorder · Every Living Fossil
+No real private people, no trademarked characters.

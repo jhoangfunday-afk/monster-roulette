@@ -35,3 +35,7 @@
 - 2026-12-22: YouTube average watch now covers 8 videos: Mothman vs Sock 57.9 s (47%), Static Man vs Reaper 43.2 s (52%), Kappa vs Dad 42.8 s (52%), Silbon vs Gashadokuro 40.9 s (35%), Horseman vs Silbon 40.0 s (32%, first teaser video), Chupacabra vs Grandad 37.6 s (46%), Gashadokuro vs Banshee 35.6 s (31%, spoiler open loop), Chupacabra vs Keys 29.1 s (23%, mid-video cliffhanger + long hint title). The cliffhanger video is the WORST for watch time: drop "wait for the X" cliffhangers and hint titles. The Sock Gremlin is the clear fan favourite (longest watch, most likes 20) -> bring it back as a recurring hero.
 - 2026-12-22: TikTok again returned only the account total row (12,311 views), no per-video rows; comments still 0-1 across the channel.
 - Testing now: Headless Horseman vs Sock Gremlin = RECURRING FAN-FAVOURITE ("He's back" Sock Gremlin as the hero). Compare YouTube average watch with Mothman vs Sock (57.9 s) and the others (~40 s).
+
+## Long-form
+- 2026-12-22: Folklore video: 27 views, 1 like after 28 h. No watch-time or traffic-source rows for it yet, so retention is unknown. Of the 8 Shorts with data, about 92% of views came from the Shorts feed and 6% from search, almost none from suggested/browse: the channel has no long-form audience yet, and Shorts viewers aren't carried over to long videos.
+- 2026-12-22: Likely weak spots of that video: thumbnail with 10 small tiles and a full title (unreadable at phone size), 36 s intro, title without a hook number. Next video changes all three.
