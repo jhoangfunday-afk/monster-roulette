@@ -31,3 +31,5 @@
 - **Long-form:** Every Folklore Monster Explained: posted Mon 21 Dec 2026 09:21 UK, https://www.youtube.com/watch?v=5eJdBOAMOKQ. 27 views after 28 h.
 - **Long-form:** Every Deep Sea Monster Explained (6:52, Kokoro voice am_fenrir, first video with Mo): scheduled for Wed 23 Dec 2026 17:00 UK. Experiment: 3-fact cold open, hidden last stop, depth bar, one-subject thumbnail. Do not re-upload.
 - 22 Dec 2026: all 11 public Shorts set to private at the owner's request.
+
+- **Long-form:** Every Mind Control Parasite Explained (7:13, second video with Mo). Post text is in videos/parasites-post.md. Goes out the day after the Deep Sea video, or Wed 23 Dec 17:00 UK if the owner has already posted Deep Sea himself. Experiment: victims get closer to the viewer, last victim hidden; hypnosis-spiral transition. Do not re-upload.

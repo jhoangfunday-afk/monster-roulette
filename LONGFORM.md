@@ -24,5 +24,8 @@ The channel is being renamed from Monster Roulette to **Mo Knows Weird**. Each r
 - Don't give the ending away in the title, thumbnail or intro. End by pointing at one specific next video.
 
 ## Topics
-Every Deadly Plant · Every Parasite That Controls Minds · Every Planet That Would Kill You · Every Prehistoric Monster · Every Cryptid People Still Look For · Every Animal With a Superpower · Every Phobia · Every Way the Universe Could End · Every Strange Sleep Disorder · Every Living Fossil
+Every Deadly Plant · Every Planet That Would Kill You · Every Prehistoric Monster · Every Cryptid People Still Look For · Every Animal With a Superpower · Every Phobia · Every Way the Universe Could End · Every Strange Sleep Disorder · Every Living Fossil
 No real private people, no trademarked characters.
+
+## Reusing the engine
+`longform/parasites.py` is the best template: it sets its own CASTS, STOPS, LAB (label under the name), DIVE (transition), NUM (numbers in subtitles) and SAY (respellings for the voice), plus `place` backgrounds. Run `python3 smoke.py <module>` before the sheets: it tests every shot for errors. Give each episode its own LF_OUT folder.

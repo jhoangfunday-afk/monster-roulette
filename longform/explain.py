@@ -5,7 +5,9 @@ from vec import *
 from sea import *
 W,H,FPS=1920,1080,30
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.environ.get('LF_OUT','/home/claude/deep'); os.makedirs(OUT,exist_ok=True)
-CUR={'t':''}
+CUR={'t':''}; EP={}
+def lab(st): return EP['LAB'](st) if 'LAB' in EP else f'{st[2]:,} m'
+def cast(): return EP.get('CASTS',CAST)
 def cue(w,d):
     """estimated time a word is spoken inside the current line"""
     s=CUR['t']; i=s.lower().find(w.lower()); 
@@ -110,7 +112,12 @@ class G_:
     # --- typography
     def pop(s,x_,x=0,y=0,e=1,sz=100,col=(1,1,1)):
         if e<=0: return
-        c=s.c; k=back(e/.28); c.save(); c.translate(x,y); c.scale(k,k); c.rotate(.012*math.sin(s.t*3+x)); txt(c,x_,0,0,sz,col,'a','m',max(7,sz*.09)); c.restore()
+        c=s.c; X,Y=c.user_to_device(x,y); m=abs(c.user_to_device_distance(1,0)[0]) or 1; hw=(tw(c,x_,sz)/2+sz*.1)*m; hh=sz*.55*m
+        if 'LAB' in EP:
+            X2=cl(X,hw+34,max(hw+34,W-hw-84)); Y2=max(Y,hh+16)
+            if X2-hw<560 and Y2-hh<172: Y2=176+hh
+            x,y=c.device_to_user(X2,Y2)
+        k=back(e/.28); c.save(); c.translate(x,y); c.scale(k,k); c.rotate(.012*math.sin(s.t*3)); txt(c,x_,0,0,sz,col,'a','m',max(7,sz*.09)); c.restore()
     def count(s,x,y,v,lab,e,col,fmt='{:.0f}',sz=230,light=False):
         if e<=0: return
         c=s.c; k=back(e/.3); c.save(); c.translate(x,y); c.scale(k,k); txt(c,fmt.format(v),0,0,sz,col,'a','m',14); c.restore(); txt(c,lab,x,y+sz*.78,62 if len(lab)<20 else 54,(1,1,1) if light else OL,'a','m',6 if light else 0)
@@ -130,6 +137,10 @@ class G_:
         sx=x+math.cos(a)*min(w,abs(66/max(.01,abs(math.sin(a))))); sy=y+math.sin(a)*66; ex=lerp(sx,X-math.cos(a)*26,u); ey=lerp(sy,Y-math.sin(a)*26,u); m=((sx+ex)/2+30*math.sin(a),(sy+ey)/2-30*math.cos(a))
         for col,wd in ((OL,26),(h('ffd23e'),14)): line(c,[(sx,sy),m,(ex,ey)],col,wd); q=math.atan2(ey-m[1],ex-m[0]); [line(c,[(ex,ey),(ex-46*math.cos(q+z),ey-46*math.sin(q+z))],col,wd) for z in (.55,-.55)]
         s.pop(lab,x,y,e,84,h('ffd23e')); c.restore()
+    def place(s,key,fn,pan=0):
+        if key not in _P:
+            A,sf_=surf(W+460,H); c=C.Context(sf_); c.translate((W+460)/2,H/2); fn(c); src(c,rad(0,0,1330,(0,0,0,0.),(0,0,0,0.),(0,0,0,.5))); c.paint(); sf_.finish(); _P[key]=A
+        x=int(cl(230+pan,0,459)); s.load(_P[key][:,x:x+W])
     def paper(s): s.load(paper()); s.ispaper=True
     def burst(s,col): s.load(burstbg(col))
     def gauge_big(s,v,x,y): txt(s.c,f'{v:,.0f}',x,y,250,(1,1,1),'a','m',16); txt(s.c,'METRES DOWN',x,y+190,78,h('ffd23e'),'a','m',8)
@@ -137,9 +148,9 @@ class G_:
         n,nm,dep,col,k=s.STOPS[i]; c=s.c; c.save(); c.translate(x,y); r=sz/2; rrect(c,-r,-r,sz,sz,sz*.07); fs(c,h('26233a') if dark else h(col),sz*.035); 
         c.save(); rrect(c,-r,-r,sz,sz,sz*.07); c.clip(); q=sz/640*k
         if not dark: src(c,rad(0,0,r*1.2,(1,1,1,.4),(1,1,1,0.))); c.paint()
-        kw=dict(gulper=dict(k=1),goblin=dict(jaw=.9),angler=dict(mouth=.8)).get(n,{}); off=dict(vampire=(0,20),angler=(-30,30),gulper=(-90,0),goblin=(20,0)).get(n,(0,0))
-        if dark: c.push_group(); c.scale(q,q); c.translate(*off); CAST[n](c,s.t,**kw); g=c.pop_group(); src(c,h('0d0b18')); c.mask(g)
-        else: c.scale(q,q); c.translate(*off); CAST[n](c,s.t,**kw)
+        kw=dict(gulper=dict(k=1),goblin=dict(jaw=.9),angler=dict(mouth=.8)).get(n,{}); kw=EP.get('TILEKW',{}).get(n,kw); off=dict(vampire=(0,20),angler=(-30,30),gulper=(-90,0),goblin=(20,0)).get(n,EP.get('TILEOFF',{}).get(n,(0,0)))
+        if dark: c.push_group(); c.scale(q,q); c.translate(*off); cast()[n](c,s.t,**kw); g=c.pop_group(); src(c,h('0d0b18')); c.mask(g)
+        else: c.scale(q,q); c.translate(*off); cast()[n](c,s.t,**kw)
         c.restore(); rrect(c,-r,-r,sz,sz,sz*.07); fs(c,None,sz*.035)
         if dark: txt(c,'?',0,0,sz*.5,(1,1,1,.85),'a','m',5)
         c.restore()
@@ -148,8 +159,9 @@ class G_:
         for i in range(10):
             v=back((t-.05-i*.08)/.3)
             if t<.05+i*.08: continue
-            x=-744+(i%5)*372; y=-285+(i//5)*400; c.save(); c.translate(x,y); c.scale(v,v); s.tile(i,0,0,286,dark=dark and i>0 and not(i in(4,7))); txt(c,f'{ST[i][2]:,} m',0,182,48,OL,'c'); c.restore()
+            x=-744+(i%5)*372; y=-285+(i//5)*400; c.save(); c.translate(x,y); c.scale(v,v); s.tile(i,0,0,286,dark=(dark and i not in EP.get('OPEN',(0,4,7)))); txt(c,lab(ST[i]) if not (dark and i==9) else (lab(ST[i]) if 'LAB' not in EP else 'Victim: ???'),0,182,48 if 'LAB' not in EP else 34,OL,'c'); c.restore()
     def dive(s,ST,n,t,d,myst):
+        if 'DIVE' in EP: return EP['DIVE'](s,ST,n,t,d,myst)
         a=ST[n-1][2] if n else 332; b=ST[n][2]; u=ss(t/(d*.62)); v=lerp(a,b,u); s.bg(v,0,0,motes=False); s.streaks(t,2.6*(1-ss((t-d*.45)/(d*.3)))+.25); c=s.c
         s.put(sub,-640,lerp(-120,90,u)+16*math.sin(t*3),.62,mood='wow' if u<.9 else 'happy',look=(.7,.3)); txt(c,f'{v:,.0f} m',-560,-360,150,(1,1,1),'a','m',12)
         e=t-d*.40
@@ -172,14 +184,17 @@ def chunks(s):
         if q and ' ' not in z and q[-1][-1] not in '.?!,': q[-1]+=' '+z
         else: q.append(z)
     return q
-NUM=[('six thousand, nine hundred and fifty-seven','6,957'),('Eight thousand, three hundred and thirty-six','8,336'),('three hundred and thirty-two','332'),('nineteen thirty-nine','1939'),('nineteen twenty-five','1925'),('twenty twenty-five','2025'),('twenty twenty-two','2022'),('twenty thirteen','2013'),('twenty eighteen','2018'),('twenty nineteen','2019'),('two thousand and nine','2009'),('nought point nought nought one percent,','0.001%'),
+NUM0=[('six thousand, nine hundred and fifty-seven','6,957'),('Eight thousand, three hundred and thirty-six','8,336'),('three hundred and thirty-two','332'),('nineteen thirty-nine','1939'),('nineteen twenty-five','1925'),('twenty twenty-five','2025'),('twenty twenty-two','2022'),('twenty thirteen','2013'),('twenty eighteen','2018'),('twenty nineteen','2019'),('two thousand and nine','2009'),('nought point nought nought one percent,','0.001%'),
  ('Six hundred metres','600 metres'),('Nine hundred metres','900 metres'),('Twelve hundred','1,200'),('Thirteen hundred','1,300'),('One thousand metres','1,000 metres'),('Two thousand metres','2,000 metres'),('Three thousand metres','3,000 metres'),('Five thousand metres','5,000 metres'),('seven thousand metres','7,000 metres'),('eight thousand metres','8,000 metres'),('five hundred kilos','500 kilos'),('eight hundred times','800 times')]
+def say(s):
+    for a,b in EP.get('SAY',[('anglerfish','angler fish')]): s=s.replace(a,b)
+    return s
 def subtext(s):
-    for a,b in NUM: s=s.replace(a,b)
+    for a,b in EP.get('NUM',NUM0): s=s.replace(a,b)
     return s
 class Film:
     def __init__(s,g):
-        s.g=g; s.S=g['SCRIPT']; s.ST=g['STOPS']; J=json.load(open(f'{OUT}/voice.json')); s.L=[]; t=.25; s.V=[]; p=f'{OUT}/words.json'; s.WT=json.load(open(p)) if os.path.exists(p) else [[]]*len(s.S)
+        EP.update(g); s.g=g; s.S=g['SCRIPT']; s.ST=g['STOPS']; J=json.load(open(f'{OUT}/voice.json')); s.L=[]; t=.25; s.V=[]; p=f'{OUT}/words.json'; s.WT=json.load(open(p)) if os.path.exists(p) else [[]]*len(s.S)
         for i,(tx,fn,md,o) in enumerate(s.S):
             v=J[i]; n=v+o.get('gap',.14)
             if fn=='dive': n=max(n,3.3)+.5
@@ -214,12 +229,12 @@ class Film:
         k=-1
         for j in range(i+1):
             if 'n' in s.S[j][3]: k=s.S[j][3]['n']
-        if 7<=i<len(s.S)-2:
+        if EP.get('HUD0',7)<=i<len(s.S)-2:
             x=1868; y0,y1=190,850; line(c,[(x,y0),(x,y1)],(0,0,0,.45),14,False); yy=y0+(y1-y0)*max(0,k)/9; line(c,[(x,y0),(x,yy)],h('ffd23e'),8,False)
             for j in range(10): y=y0+(y1-y0)*j/9; ell(c,x,y,17 if j==k else 11,f=h(s.ST[j][3]) if j<=k else (.2,.2,.3),lw=5); 
             if k<9: txt(c,'?',x,y1+44,46,(1,1,1),'a','m',5)
-        if k>=0 and s.S[i][1]!='dive' and i<len(s.S)-6:
-            n,nm,dep,col,_=s.ST[k]; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,f'{dep:,} m',62,138,38,ink,'a','l',5,edge)
+        if k>=0 and s.S[i][1]!='dive' and i<len(s.S)-EP.get('CHIPEND',6):
+            n,nm,dep,col,_=s.ST[k]; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,lab(s.ST[k]),62,138,38,ink,'a','l',5,edge)
         S=s.subs[i]; v=s.V[i]; raw=s.S[i][0]; wt=[sum(3 if ch in '.?!' else 2 if ch==',' else 1 for ch in q) for q in S]; a=0
         for q,z in zip(S,wt):
             e=v*z/sum(wt)
@@ -230,15 +245,15 @@ class Film:
         if t>s.END-.8: r=(r*max(0,(s.END-t)/.8)).astype(np.uint8)
         return r
 def main(g):
-    cmd=sys.argv[1]
+    cmd=sys.argv[1]; EP.update(g)
     if cmd=='voice':
         import soundfile as sf; from kokoro_onnx import Kokoro
         k=Kokoro('/home/claude/kok/kokoro-v1.0.onnx','/home/claude/kok/voices-v1.0.bin'); D=[]; os.makedirs(f'{OUT}/v',exist_ok=True)
         import hashlib
         for i,(tx,*_) in enumerate(g['SCRIPT']):
-            hs=hashlib.md5((tx.replace('anglerfish','angler fish')+g['V']+str(g['SPEED'])).encode()).hexdigest()[:10]; p=f'{OUT}/v/{hs}.wav'
+            hs=hashlib.md5((say(tx)+g['V']+str(g['SPEED'])).encode()).hexdigest()[:10]; p=f'{OUT}/v/{hs}.wav'
             if not os.path.exists(p):
-                sp=g['SPEED']*(.9 if len(tx)<12 else 1); x,sr=k.create(tx.replace('anglerfish','angler fish'),voice=g['V'],speed=sp,lang='en-us'); a=np.abs(x); e=np.where(a>.012)[0]; x=x[max(0,e[0]-600):e[-1]+1400]; sf.write(p,x,sr)
+                sp=g['SPEED']*(.9 if len(tx)<12 else 1); x,sr=k.create(say(tx),voice=g['V'],speed=sp,lang='en-us'); a=np.abs(x); e=np.where(a>.012)[0]; x=x[max(0,e[0]-600):e[-1]+1400]; sf.write(p,x,sr)
             x,sr=sf.read(p); D.append(len(x)/sr); g.setdefault('_vp',[]).append(p)
         
         from faster_whisper import WhisperModel
@@ -278,9 +293,12 @@ def audio(F,g):
     r=np.random.default_rng(1); bub=np.zeros(int(1.6*sr))
     for k in range(16): d=.05+.05*r.random(); q=T(d); f0=300+500*r.random(); add(bub,np.sin(2*np.pi*(f0*q+f0*3*q*q))*np.sin(np.pi*q/d),r.random()*1.4,.5)
     d=2.2; q=T(d); n=np.cumsum(r.standard_normal(len(q))); n=nz(n-np.convolve(n,np.ones(1200)/1200,'same')); fall=n*np.sin(np.pi*q/d)*.8+np.sin(2*np.pi*(190*q-32*q*q))*np.sin(np.pi*q/d)*.35
+    q=T(1.7); hyp=np.sin(2*np.pi*(220*q+90*q*q)+3*np.sin(2*np.pi*7*q))*np.sin(np.pi*q/1.7)*.6+np.sin(2*np.pi*(331*q+130*q*q)+2*np.sin(2*np.pi*5*q))*np.sin(np.pi*q/1.7)*.3
     for i,(tx,fn,md,o) in enumerate(F.S):
         x,s=sf.read(VP[i]); x=np.interp(np.arange(0,len(x),s/sr),np.arange(len(x)),x); add(V,x,F.L[i]); CUR.update(t=tx,v=F.V[i],w=F.WT[i])
-        if fn=='dive': add(X,fall,F.L[i],.55); add(X,ping,F.L[i]+F.D[i]*.4,.32); add(X,bub,F.L[i]+.2,.35); add(X,nz(SFXMAP['whoosh']),F.L[i]+F.D[i]-.5,.4)
+        if fn=='dive' and 'DIVE' in EP: add(X,hyp,F.L[i],.5); add(X,nz(SFXMAP['boom']),F.L[i]+F.D[i]*.4,.42)
+        elif fn=='dive': add(X,fall,F.L[i],.55); add(X,ping,F.L[i]+F.D[i]*.4,.32); add(X,bub,F.L[i]+.2,.35)
+        if fn=='dive': add(X,nz(SFXMAP['whoosh']),F.L[i]+F.D[i]-.5,.4)
         elif i and i%3!=1: add(X,nz(SFXMAP['whoosh']),F.L[i]-.08,.13)
         for w,off,nm,k in o.get('sfx',[]): add(X,nz(SFXMAP[nm]),F.L[i]+off+(cue(w,0) if w else 0),.34*k)
     tl=[];last=None
