@@ -1,5 +1,5 @@
 # TITLE
-Every Prehistoric Monster Explained (I Lost Gary)
+I Went Back in Time and Met 10 Real Monsters
 
 # TAGS
 prehistoric monsters, explained, prehistoric animals, t rex, megalodon, titanoboa, quetzalcoatlus, dunkleosteus, deinosuchus, arthropleura, megatherium, haasts eagle, dinosaurs, extinct animals, animated explainer

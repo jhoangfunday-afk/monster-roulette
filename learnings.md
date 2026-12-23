@@ -41,3 +41,10 @@
 - 2026-12-22: Likely weak spots of that video: thumbnail with 10 small tiles and a full title (unreadable at phone size), 36 s intro, title without a hook number. Next video changes all three.
 - 2026-12-23 16:15: Deep Sea 71 views in 23 h vs Folklore 30 in 2.3 days; Planets (posted 14:06) only just showing 1. No watch-time, retention or traffic rows for any long video yet. Tiny numbers, but animals/monsters lead so far.
 - 2026-12-23: Owner's lesson video (22 s, SEO Bros): hook = views, hook + story = watch time, hook + story + call to action = followers. Our first four long videos had hooks but were lists, with no subscribe request. Testing story + request in the Prehistoric video.
+- 2026-12-23 19:04 (owner's Studio screenshots, data to 22 Dec, folklore + deep sea only): 2.5k impressions, click-through rate 1.8%, average view duration 2:04. YouTube IS showing the videos; the weak point is thumbnails/titles. Folklore's 10-tile thumbnail is unreadable on a phone.
+- 2026-12-23 19:15: click test. Old -> new titles/thumbnails (to undo, use the old ones):
+  - Folklore 5eJdBOAMOKQ: "Every Folklore Monster Explained (And How to Survive Them)" / folklore-explained.jpg -> "10 Folklore Monsters and How to Survive Them" / folklore-v2.jpg
+  - Deep Sea Xsrd1UAXvJI: "Every Deep Sea Monster Explained in 7 Minutes" / deep-sea-A.jpg -> "10 Real Deep Sea Monsters That Look Fake" / deep-sea-v2.jpg
+  - Parasites v1htpGBcDlM: "Every Mind Control Parasite Explained in 7 Minutes" / parasites-A.jpg -> "10 Real Parasites That Control Minds" / parasites-v2.jpg
+  - Planets -yYWn6BTjtg: "Every Deadly Planet Explained in 7 Minutes" -> "10 Real Planets That Would Kill You (So I Sent a Gnome)"; thumbnail unchanged, for comparison.
+  Check again after about 3 days; target is 4%+.

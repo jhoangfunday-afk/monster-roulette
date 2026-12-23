@@ -43,3 +43,9 @@ Bad hook = people scroll. Good hook = views. Good hook + STORY = watch time. Goo
 - **Call to action:** ask people to subscribe inside the story, never as a break from it: once around 40% (a joke, under 8 s) and once at the end, tied to a reason to come back (an open thread for the next video). Never in the first 30 s.
 - Best template now: `longform/prehistoric.py` + `beasts.py`. Next story thread: Mo left the time machine's door open and the T. rex is getting out.
 - A silhouette can spoil the last stop: use a shapeless shadow instead.
+
+## Thumbnails and titles (from 1.8% click-through, 23 Dec 2026)
+- One huge subject, one weird TRUE fact, 2-4 words a stranger understands (no "Gary", no in-jokes), bright background. Templates: `longform/thumbs_v2.py`, `thumb_prehist2.py`.
+- Always check at 168x95 px next to the last few thumbnails. Never use a grid of small pictures.
+- Never exaggerate an animal's size or hint at the last stop.
+- Titles: curiosity plus "real" or a first-person story; not "Every X Explained in 7 Minutes".
