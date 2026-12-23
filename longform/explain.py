@@ -177,6 +177,7 @@ def chunks(s):
     o=[];cur=[]
     for w in s.split():
         cur.append(w)
+        if w=='T.': continue
         if len(cur)>=6 or (w[-1] in '.?!' ) or (w[-1]==',' and len(cur)>=3): o.append(' '.join(cur)); cur=[]
     if cur: (o.append(' '.join(cur)) if len(cur)>1 or not o or o[-1][-1] in '.?!' else o.__setitem__(-1,o[-1]+' '+cur[0]))
     q=[]
@@ -197,7 +198,7 @@ class Film:
         EP.update(g); s.g=g; s.S=g['SCRIPT']; s.ST=g['STOPS']; J=json.load(open(f'{OUT}/voice.json')); s.L=[]; t=.25; s.V=[]; p=f'{OUT}/words.json'; s.WT=json.load(open(p)) if os.path.exists(p) else [[]]*len(s.S)
         for i,(tx,fn,md,o) in enumerate(s.S):
             v=J[i]; n=v+o.get('gap',.14)
-            if fn=='dive': n=max(n,3.3)+.5
+            if fn=='dive': n=max(n,EP.get('DIVEMIN',3.3))+.5
             s.V.append(v); s.L.append(t); t+=n
         s.END=t; s.D=[b-a for a,b in zip(s.L,s.L[1:]+[t])]; s.N=int(t*FPS); s.G=G_(); s.G.STOPS=s.ST; s.last=None; s.subs=[[(subtext(q)) for q in chunks(subtext(x[0]))] for x in s.S]
     def idx(s,t):
