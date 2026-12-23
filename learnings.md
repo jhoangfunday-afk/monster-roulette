@@ -39,3 +39,5 @@
 ## Long-form
 - 2026-12-22: Folklore video: 27 views, 1 like after 28 h. No watch-time or traffic-source rows for it yet, so retention is unknown. Of the 8 Shorts with data, about 92% of views came from the Shorts feed and 6% from search, almost none from suggested/browse: the channel has no long-form audience yet, and Shorts viewers aren't carried over to long videos.
 - 2026-12-22: Likely weak spots of that video: thumbnail with 10 small tiles and a full title (unreadable at phone size), 36 s intro, title without a hook number. Next video changes all three.
+- 2026-12-23 16:15: Deep Sea 71 views in 23 h vs Folklore 30 in 2.3 days; Planets (posted 14:06) only just showing 1. No watch-time, retention or traffic rows for any long video yet. Tiny numbers, but animals/monsters lead so far.
+- 2026-12-23: Owner's lesson video (22 s, SEO Bros): hook = views, hook + story = watch time, hook + story + call to action = followers. Our first four long videos had hooks but were lists, with no subscribe request. Testing story + request in the Prehistoric video.

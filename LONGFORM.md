@@ -35,3 +35,11 @@ No real private people, no trademarked characters.
 - Set `REVEAL` (first line index after the last stop is revealed) and `MLAB`, so the name chip shows ??? until then.
 - Never darken a character's whole face with soot: use red-hot glow and a hat on fire.
 - YouTube chapter titles must not name the last stop either.
+
+## The formula (owner's lesson, 23 Dec 2026): follow it in EVERY video
+Bad hook = people scroll. Good hook = views. Good hook + STORY = watch time. Good hook + story + CALL TO ACTION = followers.
+- **Hook:** open in the middle of the danger (first words name the threat), not with a list of facts. No empty frames in the first 30 s.
+- **Story:** one character wants one thing, with a limit that counts down (ten jumps left), a near miss at every stop, a lowest point just before the last stop, and a payoff that uses something planted early (Gary's hat). The facts are what stands in the way.
+- **Call to action:** ask people to subscribe inside the story, never as a break from it: once around 40% (a joke, under 8 s) and once at the end, tied to a reason to come back (an open thread for the next video). Never in the first 30 s.
+- Best template now: `longform/prehistoric.py` + `beasts.py`. Next story thread: Mo left the time machine's door open and the T. rex is getting out.
+- A silhouette can spoil the last stop: use a shapeless shadow instead.
