@@ -29,3 +29,9 @@ No real private people, no trademarked characters.
 
 ## Reusing the engine
 `longform/parasites.py` is the best template: it sets its own CASTS, STOPS, LAB (label under the name), DIVE (transition), NUM (numbers in subtitles) and SAY (respellings for the voice), plus `place` backgrounds. Run `python3 smoke.py <module>` before the sheets: it tests every shot for errors. Give each episode its own LF_OUT folder.
+
+## Added 23 Dec 2026
+- Gary the garden gnome (space.py `gary`) is a recurring character: his face never changes, and each stop ends with a verdict stamp.
+- Set `REVEAL` (first line index after the last stop is revealed) and `MLAB`, so the name chip shows ??? until then.
+- Never darken a character's whole face with soot: use red-hot glow and a hat on fire.
+- YouTube chapter titles must not name the last stop either.

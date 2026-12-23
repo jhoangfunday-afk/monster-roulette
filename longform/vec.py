@@ -7,7 +7,7 @@ def lerp(a,b,u): return a+(b-a)*u
 def mix(a,b,u): return tuple(lerp(x,y,u) for x,y in zip(a,b))
 def ss(u): u=cl(u); return u*u*(3-2*u)
 def eo(u): u=cl(u); return 1-(1-u)**3
-def back(u): u=cl(u); c=1.9; return 1+(c+1)*(u-1)**3+c*(u-1)**2
+def back(u): u=cl(u); c=1.9; return max(.01,1+(c+1)*(u-1)**3+c*(u-1)**2)
 def surf(w,hh,arr=None):
     if arr is None: arr=np.zeros((hh,w,4),np.uint8)
     return arr,C.ImageSurface.create_for_data(memoryview(arr).cast('B'),C.FORMAT_ARGB32,w,hh,w*4)

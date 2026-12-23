@@ -159,7 +159,7 @@ class G_:
         for i in range(10):
             v=back((t-.05-i*.08)/.3)
             if t<.05+i*.08: continue
-            x=-744+(i%5)*372; y=-285+(i//5)*400; c.save(); c.translate(x,y); c.scale(v,v); s.tile(i,0,0,286,dark=(dark and i not in EP.get('OPEN',(0,4,7)))); txt(c,lab(ST[i]) if not (dark and i==9) else (lab(ST[i]) if 'LAB' not in EP else 'Victim: ???'),0,182,48 if 'LAB' not in EP else 34,OL,'c'); c.restore()
+            x=-744+(i%5)*372; y=-285+(i//5)*400; c.save(); c.translate(x,y); c.scale(v,v); s.tile(i,0,0,286,dark=(dark and i not in EP.get('OPEN',(0,4,7)))); txt(c,lab(ST[i]) if not (dark and i==9) else (lab(ST[i]) if 'LAB' not in EP else EP.get('MLAB','Victim: ???')),0,182,48 if 'LAB' not in EP else 34,OL,'c'); c.restore()
     def dive(s,ST,n,t,d,myst):
         if 'DIVE' in EP: return EP['DIVE'](s,ST,n,t,d,myst)
         a=ST[n-1][2] if n else 332; b=ST[n][2]; u=ss(t/(d*.62)); v=lerp(a,b,u); s.bg(v,0,0,motes=False); s.streaks(t,2.6*(1-ss((t-d*.45)/(d*.3)))+.25); c=s.c
@@ -234,7 +234,7 @@ class Film:
             for j in range(10): y=y0+(y1-y0)*j/9; ell(c,x,y,17 if j==k else 11,f=h(s.ST[j][3]) if j<=k else (.2,.2,.3),lw=5); 
             if k<9: txt(c,'?',x,y1+44,46,(1,1,1),'a','m',5)
         if k>=0 and s.S[i][1]!='dive' and i<len(s.S)-EP.get('CHIPEND',6):
-            n,nm,dep,col,_=s.ST[k]; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,lab(s.ST[k]),62,138,38,ink,'a','l',5,edge)
+            n,nm,dep,col,_=s.ST[k]; hid=k==9 and i<EP.get('REVEAL',0); nm='???' if hid else nm; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,EP.get('MLAB','???') if hid else lab(s.ST[k]),62,138,38,ink,'a','l',5,edge)
         S=s.subs[i]; v=s.V[i]; raw=s.S[i][0]; wt=[sum(3 if ch in '.?!' else 2 if ch==',' else 1 for ch in q) for q in S]; a=0
         for q,z in zip(S,wt):
             e=v*z/sum(wt)

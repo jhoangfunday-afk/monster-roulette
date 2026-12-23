@@ -33,3 +33,4 @@
 - 22 Dec 2026: all 11 public Shorts set to private at the owner's request.
 
 - **Long-form:** Every Mind Control Parasite Explained (7:13, second video with Mo). Post text is in videos/parasites-post.md. Goes out the day after the Deep Sea video, or Wed 23 Dec 17:00 UK if the owner has already posted Deep Sea himself. Experiment: victims get closer to the viewer, last victim hidden; hypnosis-spiral transition. Do not re-upload.
+- 23 Dec 2026: LONG-FORM "Every Deadly Planet Explained" (6:35, longform/planets.py + space.py). Owner posts by hand at 12:00 UK Wed 23 Dec. Experiment: a running-gag victim (Gary the garden gnome) who is tested on every stop and gets a verdict stamp. Do not upload it again.
