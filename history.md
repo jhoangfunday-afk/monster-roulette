@@ -40,3 +40,4 @@
 - 24 Dec 2026: "A T Rex Got Into My Kitchen" is **ON HOLD** (owner: title and idea confusing). Don't post it.
 - 24 Dec 2026 ~11:37 UK: **Deadliest Animals POSTED** by API at the owner's request: NETTHXqD3NA (replaces the Sat 26 Dec suggestion). Prehistoric goes out Fri 25 Dec 17:00 as "10 Prehistoric Monsters, Explained" (scheduled task uploads it 09:05).
 - 24 Dec 2026: Prehistoric RECUT before posting: opening 28.8 s -> 7.8 s, T. rex sequel teaser removed from the ending (sequel on hold), 5:17. File: videos/10 Prehistoric Monsters Explained.mp4. Experiment: first item within 8 s.
+- 24 Dec 2026: for the 25 Dec 09:05 upload, "Every Prehistoric Monster Explained.mp4" was overwritten with the new cut, so both file names are the same film. Use the description in videos/prehistoric-post.md exactly as it is.
