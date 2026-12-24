@@ -16,7 +16,7 @@ The channel is being renamed from Monster Roulette to **Mo Knows Weird**. Each r
 9. Send the owner the video, thumbnail and a copy card (YouTube tab). Keep the message short: they read on a phone. If posting failed, the first line says "Problem posting:" and what to do. Remind them to add the end screen (last 6 s has a "WATCH NEXT" box) in YouTube Studio.
 
 ## Retention rules
-- **0–15 s:** three jaw-dropping facts, one per 2–3 s, no greeting, no logo. Then the promise, then the mystery (last item hidden behind "?").
+- **FIRST ITEM BY 8-10 SECONDS (most important rule, 24 Dec 2026).** Folklore's curve: 100% at 6 s, 77% at 11 s, 45% at 17 s, 32% at 23 s, then flat. People leave during the intro, not during the monsters. So: one hook line (2-3 s), at most two more short lines, then straight into item one. No "there are ten on this list", no board of ten tiles, no "I'm Mo", no teaser for the last item before item one; put those (short) between items 1 and 3 if they are needed at all. Check with `F.L[HUD0]` after `voice`: it must be under 10.
 - **Structure is a journey** that gets more extreme (depth, size, danger, time) with a visible progress bar and the final stop kept secret until the end.
 - A new shot every 3–6 s; every number, name or twist gets a pop-up on the spoken word.
 - Each item: normal look → strange fact → how it works → joke or twist. 30–45 s each, no filler.

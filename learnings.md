@@ -49,3 +49,5 @@
   - Planets -yYWn6BTjtg: "Every Deadly Planet Explained in 7 Minutes" -> "10 Real Planets That Would Kill You (So I Sent a Gnome)"; thumbnail unchanged, for comparison.
   Check again after about 3 days; target is 4%+.
 - 24 Dec 2026: early views: Parasites 116 in its first ~18 h, Deep Sea 76 in ~2 days, Folklore 30, Planets 19 in ~21 h (posted 14:06). Parasites is the fastest starter so far: small sample, but real creepy animals look stronger than space.
+- 24 Dec 2026: FIRST RETENTION CURVE (Folklore, 9:33, ~22 viewers, audience_watch_ratio by elapsed_video_time_ratio): 77% at 11 s, 45% at 17 s, 32% at 23 s, 27% at 29 s, then about 18-27% to the 45% mark and 9% near the end. First monster appeared at 38 s. Average view 1:57. Viewers past 30 s watched ~5.5 min on average and beat the typical video from about 1:00 to 4:00. The intro is the leak. Sample is small. Traffic: 15 of 26 views from suggested videos.
+- All later videos also took 26-29 s to reach item one. TEST: Prehistoric recut to reach it at 7.8 s (was 28.8). Compare the 30 s mark with Deadliest Animals (28.5 s intro, left as it is) and Parasites (25.7 s).

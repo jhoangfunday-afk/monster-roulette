@@ -1,18 +1,18 @@
 """Every Prehistoric Monster Explained. STORY episode: Gary is lost in time, Mo has ten jumps to get him back."""
 import os
-os.environ.setdefault('LF_OUT','/home/claude/prehist')
+os.environ.setdefault('LF_OUT','/home/claude/prehist2')
 from explain import *
 import planets as PL
 from planets import stamp,streak,bubbles,sc
 from space import gary,g_space,planet
 from beasts import *
-V='am_fenrir'; SPEED=1.09; TITLE='Every Prehistoric Monster Explained'
+V='am_fenrir'; SPEED=1.09; TITLE='10 Prehistoric Monsters Explained'
 CASTS=CASTB; LAB=lambda st:st[2]; MLAB='??? years ago'
 STOPS=[('eagle',"HAAST'S EAGLE",'600 years ago','3fb8c8',.8),('sloth','MEGATHERIUM','12,000 years ago','ff9a3a',.8),('shark','MEGALODON','4 million years ago','6a7bff',.7),('boa','TITANOBOA','58 million years ago','ff5da2',.8),('trex','T. REX','66 million years ago','ffb03a',.7),
  ('quetz','QUETZALCOATLUS','68 million years ago','5b4fd8',.72),('deino','DEINOSUCHUS','75 million years ago','2ea89a',.6),('arthro','ARTHROPLEURA','326 million years ago','8fd06a',.62),('dunk','DUNKLEOSTEUS','360 million years ago','b04a7a',.66),('whale','BLUE WHALE','right now','ffd23e',.55)]
 TILEKW=dict(shark=dict(jaw=.6),trex=dict(jaw=.7),deino=dict(jaw=.7),dunk=dict(jaw=.6)); TILEOFF=dict(deino=(80,0),quetz=(0,40),trex=(20,0))
 PL_={'eagle':b_nz,'sloth':b_pampa,'boa':b_jungle,'trex':b_cret,'quetz':b_sky,'deino':b_swamp,'arthro':b_carb}
-HUD0=8; CHIPEND=5
+HUD0=3; CHIPEND=5
 NUM=[('two hundred and seventy-six','276'),('three hundred and twenty-six million','326 million'),('Three hundred and twenty-six million','326 million'),('Three hundred and sixty million','360 million'),('Fifty-eight million','58 million'),('Sixty-six million','66 million'),('Seventy-five million','75 million'),('Six hundred years','600 years'),('Twelve thousand','12,000'),('twenty eighteen','2018'),('two hundred kilos','200 kilos'),('fifty kilos','50 kilos'),('Four million','4 million')]
 SAY=[("Haast's","Hahst's"),('Titanoboa','Tie-tan-oh-boa'),('Quetzalcoatlus','Kett-sal-coh-attliss'),('Deinosuchus','Dye-no-soo-kus'),('Dunkleosteus','Dunkel oss-tee-us'),('moa ','mo-ah '),('the moa','the mo-ah'),('T. rex','tee rex')]
 def F(G,f,x,y,s=1,flip=0,rot=0,**k):
@@ -43,7 +43,7 @@ def h_fault(G,t,d): G.burst('6a3fd0'); G.put(mo,0,60,1.65,mood='yuck',look=(-.8,
 @sc(b_shed,(1.0,1.14),(0,0),0)
 def h_wash(G,t,d): a=cue('washing',d); G.put(mo,-470,130,1.0,mood='happy',look=(.8,0),point=(1,-.3)); G.put(wash,230,20,.95*back((t-.1)/.3),on=0); G.pop('TIME MACHINE',230,-380,t-a,100,LIM)
 @sc(b_shed,(1.05,1.5),(230,40),0)
-def h_press(G,t,d): a=cue('pressed',d); b=cue('checking',d); e=t-a; G.shake(e,24); G.put(wash,230,20,.95,on=ss(e/.2) if e>0 else 0,inside=lambda c:(c.scale(.62,.62),c.rotate(e*6 if e>0 else 0),gary(c,t))); G.put(mo,-470,130,1.0,mood='wow' if t>b else 'happy',look=(.8,0),point=(1,-.5) if t<b else None); G.flash=max(0,.8-e*4) if e>0 else 0
+def h_press(G,t,d): a=cue('pressed',d); b=cue('machine',d); e=t-a; G.shake(e,24); G.put(wash,230,20,.95,on=ss(e/.2) if e>0 else 0,inside=lambda c:(c.scale(.62,.62),c.rotate(e*6 if e>0 else 0),gary(c,t))); G.put(mo,-470,130,1.0,mood='wow' if t>b else 'happy',look=(.8,0),point=(1,-.5) if t<b else None); G.flash=max(0,.8-e*4) if e>0 else 0
 def h_ten(G,t,d):
     a=cue('ten',d); G.place('space',g_space,t*20); swirl(G.c,t,330,-40,330); F(G,gary,330,-40,.6*(1-.3*t/d),rot=t*3)
     G.count(-430,-90,10,'JUMPS LEFT',t-a,YEL,'{:.0f}',360,light=True)
@@ -240,20 +240,15 @@ def o_door(G,t,d):
     a=cue('left',d) if 'left' in CUR['t'] else 1; G.put(mo,-520,140,.95,mood='happy' if t<a else 'scared',look=(.8,0)); F(G,gary,-260,230,.5); e=t-a; G.put(wash,230,20,.95,on=ss(e/.3) if e>0 else 0,shut=0,num='!!'); c=G.c
     if e>.3: k=ss((e-.3)/.5); c.save(); c.translate(230,80); c.new_path(); c.rectangle(-190,-200,1400,400); c.clip(); F(G,trex,-330+230*k,170,.8,jaw=.5+.4*math.sin(t*8)); c.restore()
     G.shake(e-.3,20)
-def o_sub(G,t,d): G.burst('6a3fd0'); a=cue('subscribe',d); G.put(mo,-560,110,1.05,mood='wow',look=(.8,0)); subbtn(G,260,-80,t-.1,t-a-.1,1.05); F(G,trex,330,300,.6,jaw=.6+.4*math.sin(t*9),flip=1) if t>cue('gets out',d)-.3 else 0
+def o_sub(G,t,d): G.burst('6a3fd0'); a=cue('subscribe',d); G.put(mo,-560,110,1.05,mood='wow',look=(.8,0)); subbtn(G,260,-80,t-.1,t-a-.1,1.05); F(G,trex,330,300,.6,jaw=.6+.4*math.sin(t*9),flip=1)
 def o_end(G,t,d):
     G.burst('123a6a'); c=G.c; G.put(mo,-600,120,1.05,mood='happy',look=(.6,0),talk=(.5+.5*math.sin(t*14)) if t<d-6 else 0); G.put(gary,-300,200,.5); k=back((t-.5)/.4); c.save(); c.translate(330,-40); c.scale(k,k); rrect(c,-440,-250,880,500,26); fs(c,(0,0,0,.35),12,YEL); c.restore(); G.pop('WATCH NEXT',330,-360,t-.8,92,YEL)
 D='dive'
 Z={'gap':.9,'sfx':[(None,.25,'riser',.8),(None,.7,'pop',1)]}
 SCRIPT=[
 ("Gary is about to be eaten, by a Tyrannosaurus rex.",h_rex,'chaos',{'sfx':[(None,.1,'growl',1),('eaten',0,'boom',.9)]}),
-("And it's sort of my fault.",h_fault,'warm',{'gap':.35,'sfx':[('fault',0,'womp',.8)]}),
-("Ten minutes ago, I built a time machine, out of my washing machine.",h_wash,'warm',{'sfx':[('washing',0,'bell',.7)]}),
-("And I pressed the big red button, without checking who was inside.",h_press,'tense',{'sfx':[('pressed',0,'beep',.8),('pressed',.1,'riser',.9),('checking',0,'womp',.6)]}),
-("Now Gary is lost in time. And the machine only has ten jumps left, to find him.",h_ten,'ominous',{'sfx':[('ten',0,'boom',.8)]}),
-("I'll have to get past a giant shark, a snake longer than a bus, and a millipede the size of a car.",h_mon,'chaos',{'sfx':[('shark',0,'boom',.7),('snake',0,'boom',.7),('millipede',0,'boom',.7)]}),
-("And at jump ten, there's something bigger than all of them.",h_big,'ominous',{'gap':.3,'sfx':[(None,.2,'rumble',.8),('bigger',0,'boom',.9)]}),
-("If I run out of jumps, he's stuck there forever. Hold on, Gary.",h_go,'tense',{'gap':.3,'sfx':[('stuck',0,'boom',.6),('Hold',0,'riser',.8)]}),
+("I pressed the wrong button, on my time machine.",h_press,'tense',{'sfx':[('pressed',0,'beep',.8),('pressed',.1,'riser',.9)]}),
+("Now I've only got ten jumps, to get him back.",h_ten,'ominous',{'sfx':[('ten',0,'boom',.8)]}),
 ("Jump one. Six hundred years ago.",D,'tense',{'n':0}),
 ("This is New Zealand. And that is Haast's eagle. The biggest eagle ever found.",a_meet,'ominous',{'sfx':[('biggest',0,'boom',.7)]}),
 ("Its claws were as big as a tiger's.",a_claw,'tense',{'sfx':[('tiger',0,'growl',.8)]}),
@@ -338,8 +333,7 @@ SCRIPT=[
 ("We nearly lost them, too. We hunted them, until there were hardly any left. But now, their numbers are going up.",w_hunt,'calm',{'sfx':[('hardly',0,'boom',.6),('going up',0,'bell',.9)]}),
 ("And sitting on the back of this one, is Gary!",w_gary,'warm',{'gap':.8,'sfx':[('Gary',0,'shimmer',1),('Gary',.05,'bell',.8)]}),
 ("So I gave him back his hat, and I took him home.",w_hat,'warm',{'gap':.9,'sfx':[('hat',0,'pop',1),('hat',.4,'shimmer',.8)]}),
-("There's just one problem. I left the door open.",o_door,'tense',{'gap':1.4,'sfx':[('left',.1,'riser',.8),('left',.45,'growl',1),('left',.5,'boom',.9)]}),
-("So subscribe, to see what gets out. And tell me which one you'd least like to find in your kitchen.",o_sub,'fight',{'gap':.2,'sfx':[('subscribe',.1,'pop',1),('subscribe',.2,'bell',1),('gets out',0,'growl',.8)]}),
+("So which one would you least like to find in your kitchen? Tell me in the comments. And subscribe, for more monsters.",o_sub,'warm',{'gap':.2,'sfx':[('subscribe',.1,'pop',1),('subscribe',.2,'bell',1)]}),
 ("Then watch this one. It's where I sent Gary to space. He's forgiven me. I think.",o_end,'warm',{'gap':6.0}),
 ]
 REVEAL=[i for i,x in enumerate(SCRIPT) if x[1] is w_rev][0]+1
