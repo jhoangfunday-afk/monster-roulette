@@ -55,3 +55,6 @@ Bad hook = people scroll. Good hook = views. Good hook + STORY = watch time. Goo
 - A stranger should know what the video is from the title alone, e.g. "The 10 Deadliest Animals, Explained".
 - Countdown template: `deadliest.py` + `killers.py` (own DIVE card with the rank, `HIDE` for extra hidden stops, `qm` for hidden board tiles).
 - Gary is seasoning: a few short gags, never the story.
+
+## Shorts that lead to a long video (test from 24 Dec 2026; only when the owner asks)
+`longform/vert.py` = vertical 1080x1920 version of the engine (captions y=1420, CTA card with the real thumbnail). Templates: `short_snail.py`, `short_cricket.py`: `voice`, `render 0 1`, `audio`, `final 1`. 20-30 s, one story from the long video, ends on a question only the long video answers; never give away the long video's last stop. The owner must set "Related video" in Studio.
