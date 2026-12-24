@@ -49,3 +49,9 @@ Bad hook = people scroll. Good hook = views. Good hook + STORY = watch time. Goo
 - Always check at 168x95 px next to the last few thumbnails. Never use a grid of small pictures.
 - Never exaggerate an animal's size or hint at the last stop.
 - Titles: curiosity plus "real" or a first-person story; not "Every X Explained in 7 Minutes".
+
+## Owner feedback, 24 Dec 2026 (rules)
+- **Plain titles, simple ideas.** The owner found the T. rex sequel's title and idea confusing. Default format is the *explained list*: a countdown of real things, one idea per shot. No time machines, running plots or in-jokes that need another video.
+- A stranger should know what the video is from the title alone, e.g. "The 10 Deadliest Animals, Explained".
+- Countdown template: `deadliest.py` + `killers.py` (own DIVE card with the rank, `HIDE` for extra hidden stops, `qm` for hidden board tiles).
+- Gary is seasoning: a few short gags, never the story.

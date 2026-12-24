@@ -235,7 +235,7 @@ class Film:
             for j in range(10): y=y0+(y1-y0)*j/9; ell(c,x,y,17 if j==k else 11,f=h(s.ST[j][3]) if j<=k else (.2,.2,.3),lw=5); 
             if k<9: txt(c,'?',x,y1+44,46,(1,1,1),'a','m',5)
         if k>=0 and s.S[i][1]!='dive' and i<len(s.S)-EP.get('CHIPEND',6):
-            n,nm,dep,col,_=s.ST[k]; hid=k==9 and i<EP.get('REVEAL',0); nm='???' if hid else nm; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,EP.get('MLAB','???') if hid else lab(s.ST[k]),62,138,38,ink,'a','l',5,edge)
+            n,nm,dep,col,_=s.ST[k]; hid=(k==9 and i<EP.get('REVEAL',0)) or i in EP.get('HIDE',()); nm='???' if hid else nm; w=tw(c,nm,46)+60; rrect(c,40,36,w,70,18); fs(c,h(col),6); txt(c,nm,40+w/2,71,46,(1,1,1),'a','m',4); txt(c,EP.get('MLAB','???') if hid else lab(s.ST[k]),62,138,38,ink,'a','l',5,edge)
         S=s.subs[i]; v=s.V[i]; raw=s.S[i][0]; wt=[sum(3 if ch in '.?!' else 2 if ch==',' else 1 for ch in q) for q in S]; a=0
         for q,z in zip(S,wt):
             e=v*z/sum(wt)

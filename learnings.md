@@ -48,3 +48,4 @@
   - Parasites v1htpGBcDlM: "Every Mind Control Parasite Explained in 7 Minutes" / parasites-A.jpg -> "10 Real Parasites That Control Minds" / parasites-v2.jpg
   - Planets -yYWn6BTjtg: "Every Deadly Planet Explained in 7 Minutes" -> "10 Real Planets That Would Kill You (So I Sent a Gnome)"; thumbnail unchanged, for comparison.
   Check again after about 3 days; target is 4%+.
+- 24 Dec 2026: early views: Parasites 116 in its first ~18 h, Deep Sea 76 in ~2 days, Folklore 30, Planets 19 in ~21 h (posted 14:06). Parasites is the fastest starter so far: small sample, but real creepy animals look stronger than space.
