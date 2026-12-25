@@ -58,3 +58,8 @@ Bad hook = people scroll. Good hook = views. Good hook + STORY = watch time. Goo
 
 ## Shorts that lead to a long video (test from 24 Dec 2026; only when the owner asks)
 `longform/vert.py` = vertical 1080x1920 version of the engine (captions y=1420, CTA card with the real thumbnail). Templates: `short_snail.py`, `short_cricket.py`: `voice`, `render 0 1`, `audio`, `final 1`. 20-30 s, one story from the long video, ends on a question only the long video answers; never give away the long video's last stop. The owner must set "Related video" in Studio.
+
+## Direction from 25 Dec 2026 (agreed with the owner in chat)
+- Next THREE long videos use the "What it feels like" angle, then judge by clicks and watch time. Mon 28 Dec: **"What the 10 Most Painful Stings Feel Like"** (replaces "10 Most Venomous Animals"). Mo gets stung, each one worse, the worst last. No plot. Owner found "true animal stories" and "Mo's own stories" confusing; keep weird history and "could you survive" as spares.
+- One-sentence test: if the idea can't be explained to a friend in one sentence, don't make it.
+- Tone: owner is fine with less family-friendly, but wants all ages to watch. So "cheeky PG": dark jokes, big cartoon pain on Mo (swelling, screaming, regret), gross facts. Still no gore, swearing, real victims, drugs or self-harm.
