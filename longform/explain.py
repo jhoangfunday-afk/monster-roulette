@@ -197,7 +197,7 @@ class Film:
     def __init__(s,g):
         EP.update(g); s.g=g; s.S=g['SCRIPT']; s.ST=g['STOPS']; J=json.load(open(f'{OUT}/voice.json')); s.L=[]; t=.25; s.V=[]; p=f'{OUT}/words.json'; s.WT=json.load(open(p)) if os.path.exists(p) else [[]]*len(s.S)
         for i,(tx,fn,md,o) in enumerate(s.S):
-            v=J[i]; n=v+o.get('gap',.14)
+            v=J[i]; n=v+o.get('gap',EP.get('GAP',.14))
             if fn=='dive': n=max(n,EP.get('DIVEMIN',3.3))+.5
             s.V.append(v); s.L.append(t); t+=n
         s.END=t; s.D=[b-a for a,b in zip(s.L,s.L[1:]+[t])]; s.N=int(t*FPS); s.G=G_(); s.G.STOPS=s.ST; s.last=None; s.subs=[[(subtext(q)) for q in chunks(subtext(x[0]))] for x in s.S]
@@ -249,8 +249,14 @@ def main(g):
     cmd=sys.argv[1]; EP.update(g)
     if cmd=='voice':
         import soundfile as sf; from kokoro_onnx import Kokoro
-        k=Kokoro('/home/claude/kok/kokoro-v1.0.onnx','/home/claude/kok/voices-v1.0.bin'); D=[]; os.makedirs(f'{OUT}/v',exist_ok=True)
+        k=None if g.get('ENGINE')=='pocket' else Kokoro('/home/claude/kok/kokoro-v1.0.onnx','/home/claude/kok/voices-v1.0.bin'); D=[]; os.makedirs(f'{OUT}/v',exist_ok=True)
         import hashlib
+        if g.get('ENGINE')=='pocket':
+            q=[]
+            for tx,*_ in g['SCRIPT']:
+                p=f"{OUT}/v/{hashlib.md5((say(tx)+g['V']+str(g['SPEED'])).encode()).hexdigest()[:10]}.wav"
+                if not os.path.exists(p) and p not in [z['path'] for z in q]: q.append(dict(text=say(tx),path=p,voice=g['V']))
+            if q: json.dump(q,open(f'{OUT}/jobs.json','w')); subprocess.run([os.environ.get('POCKET_PY','/home/claude/tts/v1/bin/python'),os.path.join(os.path.dirname(os.path.abspath(__file__)),'voice5.py'),f'{OUT}/jobs.json'],check=True)
         for i,(tx,*_) in enumerate(g['SCRIPT']):
             hs=hashlib.md5((say(tx)+g['V']+str(g['SPEED'])).encode()).hexdigest()[:10]; p=f'{OUT}/v/{hs}.wav'
             if not os.path.exists(p):

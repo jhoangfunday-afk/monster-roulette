@@ -11,6 +11,11 @@ mm=lambda t:f'{int(t//60)}:{int(t%60):02d}'
 def stops(F): return [(F.L[i],s[3]['n']) for i,s in enumerate(F.S) if s[1]=='dive']
 def show(r,n=6): o=[l for l in (r.stdout+r.stderr).splitlines() if l.strip() and 'Warn' not in l]; print('\n'.join(o[-n:]))
 if cmd=='prep':
+    M,F0=None,None; sys.path.insert(0,'.'); S0=importlib.import_module(ep).SCRIPT; BAD=[]
+    for i,x in enumerate(S0):
+        for w in re.finditer(r"(\w+), (that|when|is|are|means|get|gets|to|every|might|has|have|can)\b",x[0]): BAD.append(f'{i}: "...{w[0]}..."')
+        if re.search(r'\b(Put together|Every single day|Every year)\b',x[0]): BAD.append(f'{i}: chopped-off sentence: {x[0][-50:]}')
+    print('odd breaks to fix in the script:',BAD or 'none')
     show(run(f'{ep}.py','voice'),8); show(run('smoke.py',ep),4); M,F=film(); S=stops(F); E=[a for a,_ in S[1:]]+[F.END]
     print('first item at',round(S[0][0],1),'s','OK' if S[0][0]<=10 else 'TOO SLOW, must be 10 or less'); print('item lengths',[round(b-a) for (a,_),b in zip(S,E)],'(aim 20-25)'); show(run(f'{ep}.py','sheet','0',str(len(F.S)),'.75'),2)
 if cmd=='render':

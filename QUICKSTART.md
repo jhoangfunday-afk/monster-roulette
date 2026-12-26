@@ -27,5 +27,12 @@ Windsor: 1 upload a day. Related video, pinned comments and tappable description
 ## Fresh chat
 Start each video in a NEW chat (long chats cost more every message). Clone the repo to /home/claude/monster-roulette, then run `bash longform/setup.sh`.
 
-## Voice test (26 Dec 2026, waiting for the owner's pick by ear)
-1 = Kokoro am_fenrir (current). 2 = Chatterbox (MIT, exaggeration .7, cfg_weight .35; ~8x real time on 2 cores, so do it in chunks; needs a venv with setuptools<81). 3 = Pocket TTS stuart_bell (CC0). 4 = Pocket TTS alba (CC BY 4.0, credit needed). 5 = Pocket TTS george (VCTK, CC BY 4.0, credit needed). Pocket TTS runs about 2x faster than real time and needs tokenizers<0.23. Never use the expresso or ears voices (non-commercial).
+## Voice: number 5 (owner's choice, 26 Dec 2026)
+In the episode file use `ENGINE='pocket'; V='george'; SPEED=1; GAP=.22`. `voice5.py` records several takes, keeps the clearest and allows pauses only at punctuation. Credit line for every description: "Voice: VCTK Corpus (CC BY 4.0), made with Pocket TTS by Kyutai."
+
+## Write lines the way people talk (owner: "weird breaks", all videos so far)
+Every comma and full stop is an audible pause, so:
+- No comma between a subject and its verb, or before that / every / when / is. Wrong: "That's about one, every five minutes." Right: "That's about one every five minutes."
+- Don't chop one thought into two sentences for drama. Wrong: "...lions, and bears. Put together." Right: "...lions and bears put together."
+- Join short facts with and / but / so. One dramatic pause per item at most, just before the surprise.
+- `make.py prep` lists odd breaks: fix all of them before rendering. Old episodes (deadliest.py etc.) are full of them, so copy their drawings and layout, not their punctuation.
