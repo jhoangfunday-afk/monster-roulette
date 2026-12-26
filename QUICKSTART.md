@@ -23,3 +23,9 @@ Hook leak so far (lost by 30 s): Folklore 73%, Deep Sea 44%.
 
 ## Limits
 Windsor: 1 upload a day. Related video, pinned comments and tappable description links are locked until the owner has advanced features, so no new Shorts yet. At most 3 long videos a week.
+
+## Fresh chat
+Start each video in a NEW chat (long chats cost more every message). Clone the repo to /home/claude/monster-roulette, then run `bash longform/setup.sh`.
+
+## Voice test (26 Dec 2026, waiting for the owner's pick by ear)
+1 = Kokoro am_fenrir (current). 2 = Chatterbox (MIT, exaggeration .7, cfg_weight .35; ~8x real time on 2 cores, so do it in chunks; needs a venv with setuptools<81). 3 = Pocket TTS stuart_bell (CC0). 4 = Pocket TTS alba (CC BY 4.0, credit needed). 5 = Pocket TTS george (VCTK, CC BY 4.0, credit needed). Pocket TTS runs about 2x faster than real time and needs tokenizers<0.23. Never use the expresso or ears voices (non-commercial).
